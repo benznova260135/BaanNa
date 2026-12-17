@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="th">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,user-scalable=no"
+  /><title>บ้านนา • ฟาร์มของปู่ · 0.26</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#173c31">
+  <link rel="apple-touch-icon" href="./assets/icon-180.png">
+  <link rel="stylesheet" href="css/game.css" />
+  <body>
+    <canvas id="view"></canvas>
+    <div id="doors">
+      <aside id="speed">
+        <button
+          onclick="
+            fast = !fast;
+            this.textContent = fast ? 'วิ่ง ✓' : 'วิ่ง';
+          "
+        >
+          วิ่ง
+        </button>
+        <button
+          onclick="
+            s.mute = !s.mute;
+            this.textContent = s.mute ? '🔇' : '🔊';
+            save();
+          "
+          id="vol"
+        >
+          🔊
+        </button>
+      </aside>
+      <button id="petMap" onclick="gardenMenu()">🐾 สวน</button
+      ><button id="mapBtn" onclick="buildingList()">🗺 อาคาร</button>
+    </div>
+    <div id="roomUI">
+      <div>
+        <span id="roomName"></span>　<button onclick="leave()">
+          ↩ กลับฟาร์ม
+        </button>
+      </div>
+      <section>
+        <span id="care"></span
+        ><span id="actions"
+          ><button onclick="rest()">🌙 นอน</button>
+          <button onclick="changeInside()">👕 ตู้เสื้อผ้า</button></span
+        ><span id="info"></span>
+      </section>
+    </div>
+    <div id="zoomControls" role="group" aria-label="ระยะกล้อง">
+      <button aria-label="ซูมเข้า" onclick="adjustZoom(1)">+</button>
+      <button id="zoomLevel" aria-label="คืนระยะกล้อง" title="คืนระยะกล้อง" onclick="setZoom(1)">100%</button>
+      <button aria-label="ซูมออก" onclick="adjustZoom(-1)">−</button>
+    </div>
+    <header>
+      <button id="dress" onclick="switchSuit()">👕 เปลี่ยนชุด</button
+      ><b id="stats"></b><button onclick="sleepDay()">🌙 นอน</button
+      ><button onclick="save()">บันทึก</button
+      ><button onclick="help.showModal()">?</button>
+    </header>
+    <div id="tip"><span id="msg">แตะป้ายเพื่อเข้าบ้านหรือโรงเรือน</span></div>
+    <aside id="speech" role="status" hidden><canvas width="160" height="160" id="expression"></canvas><div><b>ชาวนา</b><div id="speechText"></div></div></aside>
+    <footer id="bar"></footer>
+    <dialog id="panel"></dialog>
+    <dialog id="help">
+      ถางหญ้าด้วยเคียว ตัดไม้ด้วยขวาน ทุบหินด้วยค้อน • กอใหญ่ใช้ 2–3 ครั้ง<br />
+      เปิดสวมใส่ → ที่ปูทาง → แตะค้างบนพื้นว่าง ใช้ซ้ำเพื่อรื้อ<br />
+      ในอาคารเมื่อซูมแล้ว ลากเพื่อเลื่อนมุมมอง • ซูมด้วยสองนิ้ว ล้อเมาส์ หรือปุ่ม + และ − • แตะเปอร์เซ็นต์เพื่อคืนระยะกล้อง<br />
+      🌾 บ้านนา · รุ่นทดลอง 0.26<br />เลือกสัตว์จากรายชื่อในคอก • แตะรางอาหารของสัตว์แต่ละตัว หรือเติมทุกช่อง • ขยายคอกเพื่อเพิ่มจำนวนสัตว์<br />อาคาร → ย้ายคอกหรือจ้างช่างขยาย • เลือกช่องสีเขียวแล้วกดยืนยัน • Esc ยกเลิก<br />สวน → ขี่จักรยาน หรือขุดบ่อปลานิล 2×2 บนที่โล่ง แตะบ่อเพื่อปล่อยปลาและให้อาหาร 3 วัน • คลิกสัตว์เพื่อ ลูบ จูง อุ้ม หรือปล่อย • ตั้งปุ่มลัด 1–9 ได้ที่ปุ่มตั้งค่า<br />เปิดกระเป๋า → คลังและงานช่าง
+      เพื่อฝากวัสดุและอัปเกรดขวานกับค้อน<br />กด Shift ค้างหรือเลือกวิ่ง •
+      แตะพื้นเพื่อเดินพร้อมอุปกรณ์ • I เปิดสวมใส่ • E หรือ Space ใช้ของตรงหน้า • คลิกขวาหรือแตะค้างเพื่อใช้เฉพาะช่อง • กด 🐾 สวน เพื่อพาสัตว์ออกมา เดินตาม หรือเรียกกลับ
+      สัตว์กลับเองเมื่อสิ้นวัน และต้องกินอาหารในโรงเรือน<br />เริ่มด้วยลูกสุนัขและลูกแมว
+      เข้าโรงเรือนแล้วกดตลาดเพื่อซื้อสัตว์และอาหาร เติมรางทุกวันเพื่อเติบโต ขาดอาหารหัวใจลด 8
+      คะแนนและงดผลผลิต อุ้มแมวและไก่ได้ทุกวัย สุนัขเฉพาะวัยเด็ก วัวและควายใช้การจูง<br />แตะป้ายสัตว์หรือบ้านเพื่อเข้า
+      หรือเดินชนช่องทางเข้า ใช้ Esc เพื่อกลับฟาร์ม<br />เดินด้วย WASD ลูกศร
+      หรือแตะพื้น ใช้ของในระยะ 4 ช่อง<br />1. ถือเคียวถางวัชพืช
+      แล้วใช้จอบพรวนดิน<br />2. ซื้อเมล็ดจากร้านค้า เปิดกระเป๋าเลือกถือเมล็ดแล้วกดใช้ตรงแปลง<br />3.
+      ถือบัวรดน้ำแล้วกดใช้ตรงต้นกล้า นอนข้ามวัน ฝนช่วยรดน้ำ<br />4. ถือตะกร้าเก็บผลผลิต
+      นำไปขายที่ร้านค้า<br />พลั่วใช้ขุดและถมร่องน้ำ เปิดกระเป๋าเลือกที่ดินเพื่อขยายพื้นที่<br /><button
+        onclick="document.getElementById('restore').click()"
+      >
+        นำเข้าเซฟ JSON</button
+      ><input
+        hidden
+        type="file"
+        id="restore"
+        accept=".json"
+        onchange="restoreSave(this)"
+      /><button onclick="backup()">สำรองเซฟ JSON</button>
+      <div id="buy"></div>
+      <p>
+        เวลาเดินเฉพาะตอนเล่น วันละ 18 นาที บันทึกอัตโนมัติเมื่อนอนและเมื่อซ่อนหน้าเกม
+        ข้อมูลอยู่ในเบราว์เซอร์เครื่องนี้
+      </p>
+      <button onclick="help.close()">กลับเข้าฟาร์ม</button>
+    </dialog>
+    <script src="js/state.js"></script>
+    <script src="js/resources.js"></script>
+    <script src="js/craft.js"></script>
+    <script src="js/inventory.js"></script>
+    <script src="js/farming.js"></script>
+    <script src="js/controls.js"></script>
+    <script src="js/graphics.js"></script>
+    <script src="js/toolMotion.js"></script>
+    <script src="js/companion.js"></script>
+    <script src="js/harvestFx.js"></script>
+    <script src="js/motion.js"></script>
+    <script src="js/terrain.js"></script>
+    <script src="js/herd.js"></script>
+    <script src="js/animals.js"></script>
+    <script src="js/rooms.js"></script>
+    <script src="js/garden.js"></script>
+    <script src="js/yard.js"></script>
+    <script src="js/animalMotion.js"></script>
+    <script src="js/petStride.js"></script>
+    <script src="js/play.js"></script>
+    <script src="js/portrait.js"></script>
+    <script src="js/equipment.js"></script>
+    <script src="js/hud.js"></script>
+    <script src="js/install.js"></script>
+    <script src="js/extensions.js"></script>
+    <script src="js/builder.js"></script>
+    <script src="js/wild.js"></script>
+    <script src="js/barn.js"></script>
+    <script src="js/furniture.js"></script>
+    <script src="js/pig.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/restore.js"></script>
+  </body>
+</html>

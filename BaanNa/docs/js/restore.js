@@ -1,0 +1,65 @@
+async function restoreSave(input) {
+  const file = input.files[0];
+  input.value = "";
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    const counts = (list, n) =>
+      Array.isArray(list) &&
+      list.length === n &&
+      list.every((x) => Number.isSafeInteger(x) && x >= 0);
+    if (
+      !data ||
+      (data.job && (!Number.isInteger(data.job.i)||data.job.i<0||data.job.i>6||!Number.isSafeInteger(data.job.due))) ||
+      ![data.x, data.y, data.day, data.money, data.energy].every(
+        Number.isSafeInteger,
+      ) ||
+      !Number.isFinite(data.t) ||
+      !data.land?.[K(F(data.x), F(data.y))] ||
+      (data.hits && (typeof data.hits!=="object"||Array.isArray(data.hits)||Object.values(data.hits).some(v=>v!==1&&v!==2))) ||
+      !data.tiles ||
+      typeof data.tiles !== "object" ||
+      !counts(data.bag?.goods, 5) ||
+      !counts(data.bag.seeds, 5) ||
+      !Array.isArray(data.bag.gear) ||
+      !Array.isArray(data.pets) ||
+      data.pets.length < 5 || data.pets.length>40 ||
+      !data.pets.every((p,k)=>p==null||(typeof p.name==="string"&&Number.isInteger(p.days)&&p.days>=0&&Number.isFinite(p.love)&&p.love>=0&&p.love<=100&&(k>=36?k-36:Math.floor(k/5))<limits[petKind(k)][([2,3].includes(data.buildLv?.[petKind(k)])?data.buildLv[petKind(k)]:1)-1])) ||
+      (!counts(data.food,4)&&!counts(data.food,5)) ||
+      !counts(data.products, 2) ||
+      !Object.values(data.tiles).every(
+        (t) =>
+          t.kind !== "pond" ||
+          (typeof t.root === "string" &&
+            data.tiles[t.root]?.kind === "pond" &&
+            [0, 3].includes(data.tiles[t.root].fish) &&
+            [0, 1, 2, 3].includes(data.tiles[t.root].growth)),
+      ) ||
+      !Object.values(data.tiles).every(
+        (p) =>
+          ["soil", "plant", "ditch", "pond", "path"].includes(p.kind) &&
+          (p.kind !== "plant" || crops[p.id]),
+      ) ||
+      (data.materials && !counts(data.materials, 6)) ||
+      (data.store && !counts(data.store, 6))
+    )
+      throw Error();
+    if (
+      !confirm(
+        "นำเข้าเซฟวันที่ " +
+          data.day +
+          " เงิน " +
+          data.money +
+          " บาท แทนเซฟปัจจุบันหรือไม่?",
+      )
+    )
+      return;
+    localStorage.setItem("baanNaPlayPrev", JSON.stringify(s));
+    localStorage.setItem("baanNaPlay11", JSON.stringify(data));
+    document.onvisibilitychange = null;
+    window.removeEventListener("pagehide",save);
+    location.reload();
+  } catch {
+    alert("นำเข้าไม่ได้ โปรดตรวจไฟล์เซฟ และพื้นที่จัดเก็บ");
+  }
+}
