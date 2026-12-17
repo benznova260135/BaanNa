@@ -1,0 +1,11 @@
+{
+ "name":"บ้านนา • ฟาร์มของปู่",
+ "short_name":"บ้านนา",
+ "description":"เกมทำฟาร์มและเลี้ยงสัตว์ในชนบทไทย",
+ "lang":"th","id":"./","scope":"./","start_url":"./",
+ "display":"standalone","background_color":"#173c31","theme_color":"#173c31",
+ "icons":[
+  {"src":"assets/icon-192.png","type":"image/png","sizes":"192x192"},
+  {"src":"assets/icon-512.png","type":"image/png","sizes":"512x512"}
+ ]
+}
