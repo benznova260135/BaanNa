@@ -36,6 +36,7 @@ function draw() {
       const targeted=!planning&&aim&&x===aim[0]&&y===aim[1];
       if(p||x===2||targeted)place(u,v);
       if(p||x===2)ground(x,y,n,p);
+      if(p?.kind==="jar")list.push([u,v,()=>drawJar(x,y)]);
       if(p?.kind==="orchard")drawOrchard(p,x,y,u,v,list);
       if(p?.kind==="path")paving(n);
       if (p?.kind === "soil") {
@@ -132,6 +133,7 @@ function draw() {
 }
 function loop(t) {
   requestAnimationFrame(loop);
+  if(sip){updateDrink(t);last=t;draw();return}
   if(planning){if(t-last>40){last=t;draw()}return}
   if (t - last < (t < walking || queue.length || action ? 15 : 42)) return;
   if (!help.open && !panel.open && !document.hidden) {

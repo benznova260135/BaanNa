@@ -203,6 +203,7 @@ function indoor(){
   barnShell();
   const actors=[];
   addFurniture(actors);
+  if(room===5&&s.homeJar)actors.push({x:homeJar[0],y:homeJar[1],draw(){g.scale(2.5,2.5);drawJar(...homeJar)}});
   if(room!==5)pen(actors);
   actors.push({x:rx,y:ry,draw:()=>{g.scale(roomFarmerScale,roomFarmerScale);farmer()}});
   const depth=o=>o.depth??floorPoint(o.x,o.y)[1];

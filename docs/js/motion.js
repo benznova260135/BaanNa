@@ -129,7 +129,10 @@ c.onpointermove = (e) => {
     if(farmTap && Math.hypot(e.clientX-farmTap.event.clientX,e.clientY-farmTap.event.clientY)>18)clearFarmTap();
   }
   if(planning){if(e.pointerType==="mouse" && !planning.locked)pointPlan(e);return}
+  if(sip)return;
   focusTile = target(e);
+  if(jarPlacement)return purchaseJar(focusTile);
+  if(jarTap(e))return;
   if(pressTile&&Math.hypot(e.clientX-pressTile.x,e.clientY-pressTile.y)>18)cancelGround();
 };
 c.onpointerleave = () => (focusTile = null);
@@ -242,7 +245,7 @@ function stride(h,outfit,phase,progress=0,heading=dir,ctx=g,preview=false){
   const g=ctx;
   const fabric=s.shirtOff&&!outfit?cotton:sheet;
   const item=preview?tool:room<0&&!heldPet()&&(action?.t||tool);
-  const pose=item && item!==6 ? toolPose(item,progress,heading):null;
+  const pose=(!sip||preview) && item && item!==6 ? toolPose(item,progress,heading):null;
   if(pose && !action && phase!==null){
     pose.arm+=.16*Math.cos(phase);
     pose.angle+=.075*Math.sin(phase);
@@ -362,7 +365,8 @@ function stride(h,outfit,phase,progress=0,heading=dir,ctx=g,preview=false){
     animalSprite(hold,i,room<0?size:size*roomActorScale/roomFarmerScale,0,true);
     g.restore();
   }
-  if(!hold && dir!==0)arm(-1);
+  const drinking=!preview&&sip;
+  if(!drinking&&!hold && dir!==0)arm(-1);
   leg(-1);leg(1);
   if(hold){
     g.translate(0,198);g.rotate(lean);g.translate(0,-198);
@@ -396,7 +400,7 @@ function stride(h,outfit,phase,progress=0,heading=dir,ctx=g,preview=false){
   g.drawImage(fabric,cx-120,560*outfit+2,240,205,-120,0,240,205);
   g.restore();
   if(hold && dir<3)cradle();
-  if(dir===0) arm(-1);
-  arm(1);
+  if(drinking)drinkPose(g,outfit,limb);
+  else {if(dir===0)arm(-1);arm(1)}
   g.restore();
 }
