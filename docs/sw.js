@@ -1,4 +1,5 @@
-const build="motion-029-02", files=[
+const build="seasons-030-01", files=[
+ "assets/meadow30.webp","assets/wild30.webp",
  "js/studioArt.js",
  "assets/hero-c.webp",
  "assets/rice-jar.webp",
@@ -73,3 +74,4 @@ self.addEventListener("fetch",event=>{
  if(!known.has(key))return;
  event.respondWith(caches.open(cacheName).then(async cache=>(await cache.match(key))||fetch(event.request)));
 });
+

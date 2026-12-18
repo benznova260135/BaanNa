@@ -137,6 +137,7 @@ function noise(x, y, n) {
   t.putImageData(img, 0, 0);
 }
 function landBase() {
+  if(seasonGround())return;
   if(meadow.naturalWidth){
     const u=W/2-(camX-camY)*24,v=H/2-(camX+camY)*12;
     for(let x=u%444-444;x<W;x+=444)for(let y=v%444-444;y<H;y+=444)g.drawImage(meadow,x,y,444.4,444.4);
@@ -332,5 +333,6 @@ function place(x, y) {
     b = c.height / H;
   g.setTransform(a, 0, 0, b, a * x, b * y);
 }
+
 
 

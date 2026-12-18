@@ -25,7 +25,7 @@ function draw() {
         y = Math.round(camY) + b,
         u = (W / 2 + (x - y - camX + camY) * 24),
         v = (H / 2 + (x + y - camX - camY) * 12);
-      if (u < -105 || u > W + 105 || v < -30 || v > H + 140) continue;
+      if (u < -105 || u > W + 105 || v < -30 || v > H + 155) continue;
       const key=K(x,y);
       let p = s.tiles[key],
         n = Math.abs(x * 31 + y * 79 + x * y * 7);
@@ -96,6 +96,7 @@ function draw() {
   place(0, 0);
   if(planning){movePreview();return}
   effects();
+  seasonAir();
   if (rain()) {
     box(0, 0, W, H, "#28468044");
     for (let i = 0; i < 125; i++) {
@@ -169,3 +170,4 @@ function loop(t) {
   last = t;
 }
 requestAnimationFrame(loop);
+
