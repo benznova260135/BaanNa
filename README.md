@@ -1,4 +1,4 @@
-# บ้านนา v0.26 PWA • คู่มือสำหรับ VS Code
+# บ้านนา v0.30 PWA • คู่มือสำหรับ VS Code
 
 ## เปิดเล่นบนเครื่อง
 1. แตก ZIP แล้วเลือก File → Open Folder → BaanNa ใน VS Code ให้เห็น README.md และ docs ข้างกัน
@@ -23,7 +23,7 @@
 ```sh
 git init
 git add .
-git commit -m "BaanNa v0.26 PWA"
+git commit -m "BaanNa v0.30 PWA"
 git branch -M main
 git remote add origin https://github.com/YOURNAME/BaanNa.git
 git push -u origin main
@@ -52,6 +52,10 @@ git push
 
 [คู่มือ GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) · [คู่มือ Chrome](https://support.google.com/chrome/answer/9658361) · [คู่มือ iPhone](https://support.apple.com/guide/iphone/iphea86e5236/ios)
 
-python update_cache.py
+```sh
+python3 update_cache.py
+```
 ถ้าเซิร์ฟเวอร์ยังไม่เปิด ให้รันเพิ่ม
-python -m http.server 8000 --bind 127.0.0.1 --directory docs
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
+```
