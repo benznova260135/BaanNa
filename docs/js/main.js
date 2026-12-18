@@ -23,8 +23,8 @@ function draw() {
       let b = j - a,
         x = Math.round(camX) + a,
         y = Math.round(camY) + b,
-        u = Math.round(W / 2 + (x - y - camX + camY) * 24),
-        v = Math.round(H / 2 + (x + y - camX - camY) * 12);
+        u = (W / 2 + (x - y - camX + camY) * 24),
+        v = (H / 2 + (x + y - camX - camY) * 12);
       if (u < -105 || u > W + 105 || v < -30 || v > H + 140) continue;
       const key=K(x,y);
       let p = s.tiles[key],
@@ -84,12 +84,13 @@ function draw() {
   });
   const playerX=W/2+(planning?(s.x-s.y-camX+camY)*24:0);
   const playerY=H/2+(planning?(s.x+s.y-camX-camY)*12:0);
-  list.push([playerX,playerY,farmer]);
+  if(!sip)list.push([playerX,playerY,farmer]);
   list.sort((a, b) => a[1] - b[1]);
   for (let [u, v, f] of list) {
     place(u, v);
     f();
   }
+  if(sip){place(playerX,playerY);farmer()}
   leashes();
 
   place(0, 0);
@@ -133,13 +134,15 @@ function draw() {
 }
 function loop(t) {
   requestAnimationFrame(loop);
+  t=performance.now();
   if(sip){updateDrink(t);last=t;draw();return}
   if(planning){if(t-last>40){last=t;draw()}return}
-  if (t - last < (t < walking || queue.length || action ? 15 : 42)) return;
+  if(t-last<6)return;
   if (!help.open && !panel.open && !document.hidden) {
     s.t += last ? Math.min(0.3, (t - last) / 1000) : 0;
     if (s.t >= 1080) sleepDay();
-    if (t > step) {
+    if (t >= step && t>=walking) {
+      const prior=walking;
       let a =
           (keys.d || keys.arrowright || 0) - (keys.a || keys.arrowleft || 0),
         b = (keys.s || keys.arrowdown || 0) - (keys.w || keys.arrowup || 0);
@@ -149,15 +152,16 @@ function loop(t) {
         if (room >= 0) {
           const [dx,dy]=floorPick(a*19,b*19);
           roomMove(rx+dx,ry+dy);
-          step = t + 80;
+          step = walking;
         } else {
           walk(s.x + Math.sign(a + b), s.y + Math.sign(b - a));
-          step = t + duration;
+          step = walking>t?walking:t+80;
         }
       } else if (room < 0 && queue.length) {
         if(!walk(...queue.shift()))queue=[];
-        step = t + duration;
+        step = walking>t?walking:t+80;
       }
+      if(walking>t && prior && t-prior<40){walking=prior+duration;step=walking}
     }
     finishVisit();
     draw();

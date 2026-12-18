@@ -205,7 +205,8 @@ function indoor(){
   addFurniture(actors);
   if(room===5&&s.homeJar)actors.push({x:homeJar[0],y:homeJar[1],draw(){g.scale(2.5,2.5);drawJar(...homeJar)}});
   if(room!==5)pen(actors);
-  actors.push({x:rx,y:ry,draw:()=>{g.scale(roomFarmerScale,roomFarmerScale);farmer()}});
+  const [displayX,displayY]=roomPosition();
+  actors.push({x:displayX,y:displayY,depth:sip?Infinity:undefined,draw:()=>{g.scale(roomFarmerScale,roomFarmerScale);farmer()}});
   const depth=o=>o.depth??floorPoint(o.x,o.y)[1];
   actors.sort((a,b)=>depth(a)-depth(b));
   for(const actor of actors)atFloor(actor.x,actor.y,actor.draw);

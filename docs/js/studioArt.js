@@ -20,18 +20,18 @@ const studioArt=(()=>{
  }
  function jar(t){
    if(!images.jar)return false;
-   g.save();g.scale(46/320,46/320);g.translate(-138,-295);
+   g.save();g.scale((sip&&t?-facing:-1)*46/320,46/320);g.translate(-138,-295);
    g.fillStyle='#33190150';g.beginPath();g.ellipse(138,295,163,42,0,0,7);g.fill();
    function draw(){g.drawImage(images.jar,0,0,320,324)}
    if(!t){draw();g.restore();return true}
    const lid=new Path2D('M32 76 Q118 117 225 76 L225 0 H32Z');
    const mask=new Path2D(lid);mask.rect(0,0,320,324);
-   if(t>.1&&t<.92)mask.rect(250,76,68,105);
+   if(t>=.12&&t<.90)mask.rect(250,76,68,105);
    g.save();g.clip(mask,'evenodd');draw();g.restore();
    g.fillStyle='#713419';g.beginPath();g.ellipse(128,82,79,19,0,0,7);g.fill();
    g.fillStyle='#79c9c8';g.beginPath();g.ellipse(128,82,69,13,0,0,7);g.fill();
-   const opening=Math.min(1,t*9,(1-t)*9);
-   g.translate(-95*opening,-38*opening);g.clip(lid);draw();g.restore();return true;
+   const opening=drinkEase(t,.03,.19)-drinkEase(t,.78,.96);
+   g.translate(-65*opening,-38*opening);g.clip(lid);draw();g.restore();return true;
  }
  const byKind=[2,4,3,0,1,-1,5];
  function pet(p,kind,size,moving,held){
@@ -41,7 +41,8 @@ const studioArt=(()=>{
    const now=performance.now(),dt=Math.max(0,Math.min(75,now-(m.time||now)));m.time=now;
    const cadence=[.79,.9,.59,1.18,1.29,.93][i];
    if(moving)m.profilePhase=(m.profilePhase||0)+dt*.001*pace[a]/cadence*(p.yard?.mode==='follow'?1.45:1);
-   const phase=moving?m.profilePhase:now*.001*pace[a]/1.55;
+   if(!moving)m.profilePhase=(m.profilePhase||0)+dt*.001*pace[a]/1.55;
+   const phase=m.profilePhase;
    const floor=a===2?rigs[i][6]:legs[a][i][1],k=size*factor[a]/512;
    m.clipPoint=[104*k,-(floor-260)*k];
    g.save();g.scale(k,k);g.translate(-256,-floor);
@@ -49,9 +50,11 @@ const studioArt=(()=>{
  }
 function pose(g,img,index,t,walk,opts){
  const d=Math.min(index,8-index),a=d*Math.PI/4,side=Math.sin(a),depth=Math.cos(a),back=d>=3;
- const cycle=walk?opts.phase:0,step=walk?Math.cos(cycle):0;
+ const cycle=walk?opts.phase-Math.PI/2:0,step=walk?Math.cos(cycle):0;
  const bob=walk?-5*Math.pow(Math.sin(cycle),2):1.65*Math.sin(t*2.6);
- const blink=t%3.4>3.21&&t%3.4<3.36&&d<3;
+ const drinking=opts.drinking?sipTime():0;
+ const tip=drinkEase(drinking,.39,.54)-drinkEase(drinking,.66,.78);
+ const blink=opts.drinking?tip>.72:t%3.4>3.21&&t%3.4<3.36&&d<3;
  const y=[8,281,555,829,1105][d];
  function piece(path,x,Y,w,h){g.save();g.clip(new Path2D(path));g.drawImage(img,30,8,260,275,0,0,260,275);g.restore()}
  function line(x,y,u,v,w,c){g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.lineCap='round';g.lineWidth=w;g.strokeStyle=c;g.stroke()}
@@ -140,7 +143,8 @@ function pose(g,img,index,t,walk,opts){
  if(d===2){g.drawImage(img,168,727,32,57,121,170,40,57)}else if(back){g.drawImage(img,137,1278,45,48,104,170,52,57)}
  else piece('M111 165H149L158 192L153 202L166 232L136 233L128 218L99 218L106 190Z');
  g.restore();
- g.drawImage(img,blink?296:30,y,260,169,-130,bob,260,169);
+ g.save();g.translate(0,155);g.rotate(-.102*tip);g.translate(0,-155);
+ g.drawImage(img,blink?296:30,y,260,169,-130,bob,260,169);g.restore();
  if(opts.hold&&!back)opts.cradle();
  if(d===0)arm(-1);
  arm(1);
@@ -180,7 +184,7 @@ function animal(g,img,i,t,walking,left){
    const end=start+stride;
    const z=foot-lift-(far?6:0),joint=(z+y+dy)/2;
    const part=f?front:hind;
-   if(far)g.filter='brightness(72%)';
+   if(far)g.globalAlpha=.9;
    // Join the two segments along a shared knee line; keep paw and toes on the lower segment.
    function segment(a,b,u,v,top,bottom){
      g.save();g.translate(a,top);g.transform(1,0,(b-a)/(v-u),(bottom-top)/(v-u),0,0);
@@ -188,7 +192,7 @@ function animal(g,img,i,t,walking,left){
    }
    segment(start,mid,y,knee,y+dy,joint);
    segment(mid,end,knee,foot+4,joint-.7,z+4);
-   g.filter='none';
+   g.globalAlpha=1;
  }
  if(!hen)limb(0,true);limb(1,true);
  g.save();g.translate(r[8],r[9]+dy);g.rotate(Math.sin(ph*[1.6,.65,.9,.65,.55,1][i])*[.16,.12,.05,.12,.1,.18][i]);if(!hen)g.drawImage(tail,-r[8],-r[9]);g.restore();
@@ -231,7 +235,7 @@ function life(g,imgs,i,a,t,walk,left){
  const span=walk?sway*(z-y)*.205:0;
  const x=span*Math.cos(p),lift=Math.max(0,-Math.sin(p))*span*.58;
  const off=far?sep:0;
- g.save();g.translate(off,y+bob);if(far)g.filter='brightness(72%)';
+ g.save();g.translate(off,y+bob);if(far)g.globalAlpha=.9;
  const h=z-y, bend=x*.46+(front?1:-1)*lift*.43,half=(h-lift-bob-(far?6:0))*.5;
  function slice(s,u,dx,end,dy){
  g.save();g.translate(dx,dy);g.transform(1,0,(end-dx)/(u-s),half/(u-s),0,0);

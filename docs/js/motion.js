@@ -195,6 +195,7 @@ function use(x, y) {
 }
 function farmer() {
   if (ride) return drawRide();
+  if(sip){const f=sipTime(),m=drinkEase(f,0,.12)-drinkEase(f,.90,1);g.translate((sip.dx-34*facing)*m,sip.dy*m)}
   shade(room<0?18:15*roomActorScale/roomFarmerScale);
 
   if (!sheet.width && !man.naturalWidth) return;
@@ -207,7 +208,7 @@ function farmer() {
   g.save();
   g.scale(facing, 1);
   g.imageSmoothingQuality = "high";
-  if (go)
+  if (go && (j||s.shirtOff))
     g.translate(
       0,
       -2 * Math.abs(Math.sin(((walking - now) * Math.PI) / duration)),
