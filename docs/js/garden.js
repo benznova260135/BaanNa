@@ -120,7 +120,7 @@ function drawPond(p, x, y) {
   const t = s.tiles[p.root],
     a = last / 680 + x + y;
   tile("#2d746d", 25);
-  tile("#40b6bc", 23);
+  tile(["#4da79a","#40b6bc","#59acae"][season()], [18,24,21][season()]);
   oval(3, 2, 12, 4, "#299ca9");
   oval(7, -5, 5, 2, "#bdf5dc");
   if (K(x, y) === p.root) {
@@ -223,3 +223,4 @@ function drawRide() {
   }
   g.restore();
 }
+

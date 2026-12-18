@@ -46,6 +46,7 @@ function drawWild(x,y,type){
   const level=wildLevel(x,y,type),done=s.hits[K(x,y)]||0;
   const factor=.63+level*.2-done*.1;
   const kind=type===0&&tree(x,y)?6:type;
+  if(drawSeasonNode(x,y,type,level,done))return;
   const variant=Math.floor((hash(x-43,y+53)+.5)*(kind===-1?8:kind===0?3:kind===2||kind===3?2:1));
   const {canvas,r,h}=wildSprite(kind,variant,kind===-1&&level>1);
   const needed=type===-1?8:resources[type]?.[2];
@@ -58,5 +59,79 @@ function drawWild(x,y,type){
       oval(u,yOffset,3.4,3.4,"#412918");
       oval(u,yOffset,2.4,2.4,i<done?"#896145":"#ffe184");
     }
+  }
+}
+
+
+const fieldAtlas=new Image(),nodeAtlas=new Image();
+fieldAtlas.src="assets/meadow30.webp";
+nodeAtlas.src="assets/wild30.webp";
+const fieldWind={next:0,start:0,duration:1,strength:0};
+function seasonGround(){
+  const now=performance.now();
+  if(now>=fieldWind.next){
+    const duration=2400+Math.random()*2000;
+    Object.assign(fieldWind,{start:now,duration,next:now+duration+2600+Math.random()*5400,
+      strength:(Math.random()<.5?-1:1)*(.65+Math.random()*.55)*[.85,1.12,.72][season()]});
+  }
+  if(!fieldAtlas.naturalWidth)return false;
+  // Mirror adjacent patches around their shared edges, anchored to world coordinates.
+  const u=W/2-(camX-camY)*24,v=H/2-(camX+camY)*12;
+  for(let i=Math.floor(-u/760);u+i*760<W;i++){
+    for(let j=Math.floor(-v/380);v+j*380<H;j++){
+      g.save();
+      g.translate(u+i*760+380,v+j*380+190);
+      g.scale(i%2?-1:1,j%2?-1:1);
+      g.drawImage(fieldAtlas,0,season()*390+2,780,386,-380.5,-190.5,761,381);
+      g.restore();
+    }
+  }
+  return true;
+}
+function fieldBreeze(x,y){
+  if(stillCrops?.matches)return 0;
+  const w=fieldWind,dt=performance.now()-w.start;
+  const p=(dt-((x-y)*Math.sign(w.strength)+10)*18)/w.duration;
+  return .06*Math.sin(dt*.002+x+y)+(p>0&&p<1?w.strength*Math.sin(Math.PI*p)**2:0);
+}
+function drawSeasonNode(x,y,type,level,done,broken=false){
+  if(!nodeAtlas.naturalWidth||![-1,0,1,2,3].includes(type))return false;
+  const row=type===-1?2:type<2?0:1;
+  const col=broken||type===1?3:Math.min(2,Math.round(3*done/level));
+  const width=([69,42,36][row])*(type===2?.67:type===1?.64:1)*(.70+.10*level);
+  const height=width*[312,268,284][row]/314*(type===0&&col!==3?1.50:1);
+  const u=(x-y-camX+camY)*24,v=(x+y-camX-camY)*12;
+  const h=type===1?height*.32:height;
+  if(!broken&&tool===(type===-1?8:resources[type][2]))
+    toolHits.push({tool,x,y,u:W/2+u,v:H/2+v,r:width*.44,h});
+  g.save();
+  shade(width*.34);
+  if(type===0&&v>0&&v<height&&Math.abs(u)<width*.48)g.globalAlpha=.48;
+  const wind=fieldBreeze(x,y);
+  if(col!==3&&row!==1)g.transform(1,0,-wind*(row===0?.055:.26),1,0,0);
+  const edges=[0,314,630,942,1254],scale=628/1254;
+  g.drawImage(nodeAtlas,edges[col]*scale,[0,334,626][row]*scale,
+    (edges[col+1]-edges[col])*scale,[312,268,284][row]*scale,-width/2,4-height,width,height);
+  if(type===0&&col<3&&Math.abs(wind)>.28){
+    const f=(performance.now()/1450+hash(x,y)+1)%1;
+    oval(wind*(24+f*35),-height*(.7-.68*f),2.6,1.2,"#ebc64f");
+  }
+  g.restore();
+  if(done&&!broken)for(let i=0;i<level;i++){
+    const dx=(i-(level-1)/2)*7;
+    oval(dx,-h-3,3.4,3.4,"#412918");
+    oval(dx,-h-3,2.4,2.4,i<done?"#896145":"#ffe184");
+  }
+  return true;
+}
+function seasonAir(){
+  if(season()!==2)return;
+  for(let i=0;i<3;i++){
+    g.save();
+    g.translate(((stillCrops?.matches?0:last*.014)+i*(W+560)/3)%(W+560)-280,H*(.2+.3*i));
+    g.scale(1,.26);
+    const mist=g.createRadialGradient(0,0,0,0,0,280);
+    mist.addColorStop(0,"#e3f6ff48");mist.addColorStop(1,"#ffffff00");
+    g.fillStyle=mist;g.fillRect(-280,-280,560,560);g.restore();
   }
 }
