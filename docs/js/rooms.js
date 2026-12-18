@@ -87,8 +87,13 @@ function roomMove(x, y) {
   }
 }
 function indoorTap(e) {
+  if(sip)return;
   const u=(e.clientX-ox)/unit,v=(e.clientY-oy)/unit;
   const [x,y]=floorPick(u,v);
+  if(room===5&&s.homeJar){
+    const [a,b]=floorPoint(...homeJar);
+    if(Math.abs(u-a)<56&&v>b-113&&v<b+12)return drinkWater(...homeJar);
+  }
   const [exitU,exitV]=floorPoint(256,480);
   if(Math.abs(u-exitU)<54&&Math.abs(v-exitV+12)<20)return roomMove(256,480);
   if(room!==5&&tapHerd(u,v))return;

@@ -1,4 +1,4 @@
-const build="season-027-01", files=[
+const build="jar-028-01", files=[
  "assets/animals.png",
  "assets/buildings.png",
  "assets/farmer.png",
@@ -28,7 +28,7 @@ const build="season-027-01", files=[
  "js/graphics.js",
  "js/harvestFx.js",
  "js/herd.js",
- "js/hud.js",
+ "js/jar.js", "js/hud.js",
  "js/install.js",
  "js/inventory.js",
  "js/canopy.js","js/main.js",

@@ -50,10 +50,11 @@ function control(label,fn,id){
 }
 const header=document.querySelector("header"), extras=document.createElement("div");
 extras.className="farmExtras";
-extras.append(control("📅 ฤดูและตลาด",farmCalendar),control("🌱 โรงเรือน",()=>glassMenu()),control("🌳 สวนไม้",()=>orchardMenu()),...header.querySelectorAll("button"),...$("speed").querySelectorAll("button"),
+extras.append(control("🏺 ตุ่มน้ำ ฿500",jarMenu),control("📅 ฤดูและตลาด",farmCalendar),control("🌱 โรงเรือน",()=>glassMenu()),control("🌳 สวนไม้",()=>orchardMenu()),...header.querySelectorAll("button"),...$("speed").querySelectorAll("button"),
  control("เลือกอาคาร",buildingList),control("🚲 จักรยานของปู่",bike),control("🏡 กลับลาน",yardHome),control("⚙ ตั้งปุ่ม",()=>settings()));
 extras.addEventListener("click",e=>{if(e.target.closest("button"))panel.close()},true);
 function farmMenu(){
+ jarPlacement=false;
  keys={};queue=[];panel.replaceChildren();
  const h=document.createElement("strong");h.textContent="เมนูฟาร์ม";panel.append(h);
  choice("ปิด ×",()=>panel.close());panel.append(extras);panel.showModal();

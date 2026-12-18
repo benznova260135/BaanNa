@@ -38,7 +38,7 @@ async function restoreSave(input) {
       ) ||
       !Object.values(data.tiles).every(
         (p) =>
-          ["orchard","soil", "plant", "ditch", "pond", "path"].includes(p.kind) &&
+          ["jar","orchard","soil", "plant", "ditch", "pond", "path"].includes(p.kind) &&
           (p.kind !== "plant" || crops[p.id]),
       ) ||
       (data.materials && !counts(data.materials, 6)) ||

@@ -20,7 +20,7 @@ function flow() {
 function walkable(x,y){
   const k=K(x,y);
   return owned(x,y)&&!river(x,y)&&!house(x,y)&&!yards.has(k)&&
-    !["ditch","pond","orchard"].includes(s.tiles[k]?.kind)&&resourceAt(x,y)<0;
+    !["jar","ditch","pond","orchard"].includes(s.tiles[k]?.kind)&&resourceAt(x,y)<0;
 }
 // Test both sides of a diagonal for keyboard, bicycle and tap navigation.
 function openStep(a,b,x,y){
@@ -54,6 +54,8 @@ function walk(x, y) {
   return false;
 }
 function perform(x, y) {
+  if(sip)return;
+  if(s.tiles[K(x,y)]?.kind==="jar")return drinkWater(x,y);
   if (ride) return travel(x, y);
   if (digging) return digPond(x, y);
   if (s.tiles[K(x, y)]?.kind === "pond") return pondMenu(x, y);
