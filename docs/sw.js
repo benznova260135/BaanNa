@@ -1,4 +1,4 @@
-const build="season-027-01", files=[
+const build="season-027-02", files=[
  "assets/animals.png",
  "assets/buildings.png",
  "assets/farmer.png",
