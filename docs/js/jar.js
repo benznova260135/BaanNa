@@ -45,22 +45,26 @@ function drinkWater(x,y){
     return jarMessage("เดินมาใกล้ตุ่มแล้วแตะอีกครั้ง");
   const cap=[0,100,120,150][s.buildLv[5]];
   if(s.energy>=cap)return jarMessage("พลังงานเต็มแล้ว ⚡"+s.energy);
+  if(walking>performance.now())return jarMessage("รอให้หยุดเดินก่อน");
   queue=[];keys={};walking=0;stroking=visiting=null;
   const dx=inside?floorPoint(x-rx,y-ry)[0]:x-s.x-y+s.y;
   facing=dx<0?-1:1;dir=1;
-  sip={x,y,start:performance.now(),cap,room};
-  tone(680,.12,"sine",.75);tone(540,.15,"sine",1.12);
+  const dy=inside?floorPoint(x-rx,y-ry)[1]/roomFarmerScale:(x-s.x+y-s.y)*12;
+  const unitScale=276/(s.outfit?74:77);
+  sip={x,y,start:performance.now(),cap,room,unitScale,dx:inside?dx/roomFarmerScale:dx*24,dy};
+  sip.length=2500;
+  tone(680,.12,"sine",sip.length*.00051);tone(540,.15,"sine",sip.length*.00062);
 }
 function updateDrink(t){
   if(!sip)return;
   if(room!==sip.room){sip=null;return}
-  if(t-sip.start>=2500){
+  if(t-sip.start>=sip.length){
     const gain=Math.max(0,Math.min(15,sip.cap-s.energy));
     sip=null;s.energy+=gain;save();tone(940,.14);
     jarMessage("สดชื่น! ⚡+"+gain+" • พลังงาน "+s.energy);
   }
 }
-function sipTime(){return sip?Math.max(0,Math.min(1,(performance.now()-sip.start)/2500)):0}
+function sipTime(){return sip?Math.max(0,Math.min(1,(performance.now()-sip.start)/sip.length)):0}
 function jarTap(e){
   const px=e.clientX*W/innerWidth,py=e.clientY*H/innerHeight;
   const [a,b]=target(e);
@@ -168,22 +172,40 @@ function paintJar(g,t){
   path('M-3 -3Q0 -10 3 -3','#ffce6c',1.45);
   g.restore();
 }
+function drinkEase(t,a,b){
+ const f=Math.max(0,Math.min(1,(t-a)/(b-a)));return f*f*(3-2*f)
+}
 function drinkPose(ctx,outfit,limb){
-  const t=sipTime(),up=Math.max(0,Math.min(1,(t-.15)*4,(.88-t)*4));
-  const reach=Math.max(0,1-Math.abs(t-.18)*8);
-  const x=78-33*up+14*reach,y=189-60*up-45*reach;
-  for(const sign of [-1,1]){
-    const a=sign*22,b=sign*34+15;
-    limb(a,153,b,180-15*up,29,"#4c2a25");
-    limb(a,153,b,180-15*up,26,outfit?"#a63f25":"#30345a");
-    limb(b,180-15*up,x+sign*14,y+11,20,"#854329");
-    limb(b,180-15*up,x+sign*14,y+11,17,"#eea566");
-  }
-  if(t<.1||t>.92)return;
-  ctx.save();ctx.translate(x,y);ctx.rotate(-.38*up);ctx.scale(3.3,3.3);silverBowl(ctx);ctx.restore();
-  limb(x-14,y+9,x-9,y+15,15,"#ffc17f");
-  if(t>.68){
-    ctx.fillStyle="#aaffff";ctx.font="bold 34px sans-serif";
-    ctx.fillText("✦",65,130-150*(t-.68));
-  }
+ const t=sipTime(),k=sip.unitScale,dy=sip.dy;
+ const grip=(34-12.5)*k;
+ const height=274-(outfit?0:22)+(0-23)*k;
+ const tip=drinkEase(t,.51,.57)-drinkEase(t,.65,.71);
+ const radius=6*2.8, mouthX=(outfit?21:36)+radius,mouthY=outfit?120:128;
+ const scoop=[30*k,274-(outfit?0:22)+(0-31)*k];
+ const keys=[[0,52,196],[.12,grip,height],[.23,scoop[0],scoop[1]],[.30,scoop[0],scoop[1]+6],[.41,77,171],[.51,mouthX,mouthY],[.71,mouthX,mouthY],[.78,78,174],[.90,grip,height],[1,52,196]];
+ const j=Math.max(1,keys.findIndex(v=>v[0]>=t)),a=keys[j-1],b=keys[j],w=drinkEase(t,a[0],b[0]);
+ const x=a[1]+(b[1]-a[1])*w,y=a[2]+(b[2]-a[2])*w;
+ const reach=drinkEase(t,0,.12)-drinkEase(t,.90,1);
+ const meet=drinkEase(t,.29,.41)-drinkEase(t,.76,.87);
+ const tilt=-.82*tip,cos=Math.cos(tilt),sin=Math.sin(tilt);
+ // Pivot at the near rim. Both hands follow the rotated bowl.
+ const bowlX=x-radius+radius*cos,bowlY=y+radius*sin;
+ function arm(s){
+   const joint=outfit?154:158,shoulder=s*23;
+   const f=s===1?reach:meet;
+   let u=shoulder+s*10*(1-f)+(bowlX+s*8*cos-10*sin-shoulder)*f,v=joint+42+(bowlY+s*8*sin+10*cos-joint-42)*f;
+   const angle=Math.atan2(v-joint,u-shoulder),dist=Math.hypot(u-shoulder,v-joint);
+   if(dist>108){u=shoulder+108*Math.cos(angle);v=joint+108*Math.sin(angle)}
+   const bend=f*Math.sqrt(Math.max(0,49*49-Math.min(49,dist/2)**2))*.56;
+   const ex=(u+shoulder)/2-bend*Math.sin(angle),ey=(v+joint)/2+bend*Math.cos(angle);
+   limb(shoulder,joint,ex,ey,26,"#392237");limb(shoulder,joint,ex,ey,22,outfit?"#b44328":"#42376a");
+   limb(ex,ey,u,v,18,"#844224");limb(ex,ey,u,v,15,"#fcb771");
+   return [u,v]
+ }
+ arm(1);const [px,py]=arm(-1);
+ if(t>=.12&&t<.9){
+   ctx.save();ctx.translate(x-radius,y);ctx.rotate(tilt);ctx.translate(radius,0);ctx.scale(2.8,2.8);silverBowl(ctx);ctx.restore();
+   limb(px,py,px+3,py+3,14,"#ffc179");
+ }
+ if(t>.68&&t<.89){ctx.save();ctx.globalAlpha=Math.sin(Math.PI*(t-.68)/.21);ctx.fillStyle="#baffff";ctx.font="bold 29px sans-serif";ctx.fillText("✦",80,104-140*(t-.68));ctx.restore()}
 }

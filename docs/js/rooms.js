@@ -74,11 +74,17 @@ function leave() {
   say("กลับมาที่ฟาร์ม • แตะป้ายเพื่อเข้าอาคาร");
   draw();
 }
+let lastIndoorX=256,lastIndoorY=385;
+function roomPosition(){
+ const f=Math.max(0,Math.min(1,(walking-performance.now())/duration));
+ return [rx+(lastIndoorX-rx)*f,ry+(lastIndoorY-ry)*f];
+}
 function roomMove(x, y) {
+  [lastIndoorX,lastIndoorY]=roomPosition();
   gait ^= 1;
   face(...floorPoint(x-rx,y-ry));
-  duration = 100;
-  walking = performance.now() + 100;
+  duration = Math.min(560,Math.max(108,Math.hypot(x-rx,y-ry)*3));
+  walking = performance.now() + duration;
   ry = Math.max(room===5?238:150, Math.min(473, y));
   rx = Math.max(63,roomLimitX(ry,24),Math.min(roomWidth()-63,x));
   if (y >= 470 && Math.abs(rx - 256) < 63) {
