@@ -1,0 +1,20 @@
+{
+  "profileName": "baanna_iso_character",
+  "assetCategory": "character",
+  "anchor": "bottom-center",
+  "description": "BaanNa chibi villager or farm animal, same camera and scale as docs/assets/hero-c.webp",
+  "mode": "concept",
+  "quant": "nvfp4",
+  "noLightning": true,
+  "easyCache": 0.15,
+  "steps": 20,
+  "cfg": 3.5,
+  "width": 768,
+  "height": 768,
+  "cutout": "birefnet",
+  "exportSize": 256,
+  "padMargin": 14,
+  "pixelArtGrid": 0,
+  "stylePrefix": "cute super-deformed chibi game character about 2.5 heads tall, cozy Thai countryside farm game, hand-painted HD 2.5D sprite, elevated isometric game camera facing bottom right, full body with both feet on the ground, warm sunlight from the upper left, soft dark brown outline, isolated on uniform solid #1B1E24 flat matte background:",
+  "negativePrompt": "realistic proportions, tall adult anatomy, photorealistic, pixel art, splash art, close-up portrait, cropped feet, floating, ground circle, cast shadow, environment background, extra limbs, text, watermark, collage"
+}
