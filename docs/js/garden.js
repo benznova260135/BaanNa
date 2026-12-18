@@ -90,8 +90,10 @@ function pondMenu(x, y) {
           : "ให้อาหารวันละครั้ง")
     : "บ่อว่าง • ให้อาหาร 3 วันแล้วขายได้ 210 ฿";
   panel.append(d);
-  function paid(label, cost, fn) {
+  // Re-check at click time: a stale button must not charge or pay twice.
+  function paid(label, cost, fn, ok = () => true) {
     choice(label, () => {
+      if (s.money < cost || !ok()) return pondMenu(x, y);
       s.money -= cost;
       fn();
       save();
@@ -99,7 +101,7 @@ function pondMenu(x, y) {
     }).disabled = s.money < cost;
   }
   if (!t.fish) {
-    paid("ปล่อยลูกปลา 3 ตัว • 60 ฿", 60, () => (t.fish = 3));
+    paid("ปล่อยลูกปลา 3 ตัว • 60 ฿", 60, () => (t.fish = 3), () => !t.fish);
     choice("ถมบ่อ", () => {
       if (!confirm("ถมบ่อว่างนี้หรือไม่?")) return;
       for (const k in s.tiles)
@@ -112,8 +114,8 @@ function pondMenu(x, y) {
     paid("จับขายทั้งบ่อ +210 ฿", -210, () => {
       t.fish = t.growth = 0;
       delete t.fed;
-    });
-  else if (t.fed !== s.day) paid("ให้อาหาร 10 ฿", 10, () => (t.fed = s.day));
+    }, () => t.fish && t.growth >= 3);
+  else if (t.fed !== s.day) paid("ให้อาหาร 10 ฿", 10, () => (t.fed = s.day), () => t.fish && t.fed !== s.day && t.growth < 3);
   if (!panel.open) panel.showModal();
 }
 // Painted pond without fish; fish are drawn separately so an empty pond stays empty.

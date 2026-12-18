@@ -1,4 +1,5 @@
-const build="stump-031-01", files=[
+const build="systems-031-01", files=[
+ "js/tabs.js",
  "assets/stump30.webp",
  "assets/pond30.webp",
  "assets/meadow30.webp","assets/wild30.webp",

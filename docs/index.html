@@ -87,7 +87,8 @@
         id="restore"
         accept=".json"
         onchange="restoreSave(this)"
-      /><button onclick="backup()">สำรองเซฟ JSON</button>
+      /><button onclick="backup()">สำรองเซฟ JSON</button
+      ><button id="undoImport" hidden onclick="restorePrevious()">↩ กลับไปเซฟก่อนนำเข้า</button>
       <div id="buy"></div>
       <p>
         เวลาเดินเฉพาะตอนเล่น วันละ 18 นาที บันทึกอัตโนมัติเมื่อนอนและเมื่อซ่อนหน้าเกม
@@ -131,5 +132,6 @@
     <script src="js/canopy.js"></script>
     <script src="js/main.js"></script>
     <script src="js/restore.js"></script>
+    <script src="js/tabs.js"></script>
   </body>
 </html>

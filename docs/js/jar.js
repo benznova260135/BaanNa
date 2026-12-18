@@ -1,11 +1,14 @@
-// Water is unlimited. A purchase is charged only after valid placement.
+// Water never runs out, but each jar serves a few cups a day so energy stays a daily budget.
+// A purchase is charged only after valid placement.
 let jarPlacement=false, sip=null;
-const jarPrice=500, homeJar=[316,170];
+const jarPrice=500, homeJar=[316,170], jarCups=2;
+function jarRecord(inside,x,y){return inside?(s.homeJarCups??={}):s.tiles[K(x,y)]}
+function cupsLeft(rec){return rec?.cupDay===s.day?Math.max(0,jarCups-(rec.cups||0)):jarCups}
 function jarMenu(){
   jarPlacement=false;
   panel.replaceChildren();
   const title=document.createElement("strong");
-  title.textContent="ตุ่มน้ำลายรวงข้าว • ฿500 • ⚡+15 ทุกครั้ง • ไม่ต้องเติมน้ำ";
+  title.textContent="ตุ่มน้ำลายรวงข้าว • ฿500 • ⚡+15 ต่อขัน • ดื่มได้ "+jarCups+" ขันต่อตุ่มต่อวัน";
   panel.append(title);
   if(!s.homeJar)choice("ซื้อวางในบ้าน",()=>purchaseJar(null));
   choice("ซื้อวางในสวน",()=>{
@@ -45,13 +48,16 @@ function drinkWater(x,y){
     return jarMessage("เดินมาใกล้ตุ่มแล้วแตะอีกครั้ง");
   const cap=[0,100,120,150][s.buildLv[5]];
   if(s.energy>=cap)return jarMessage("พลังงานเต็มแล้ว ⚡"+s.energy);
+  const rec=jarRecord(inside,x,y);
+  if(!rec)return;
+  if(!cupsLeft(rec))return jarMessage("ตุ่มนี้ดื่มครบ "+jarCups+" ขันแล้ววันนี้ • พรุ่งนี้น้ำเย็นอีกครั้ง");
   if(walking>performance.now())return jarMessage("รอให้หยุดเดินก่อน");
   queue=[];keys={};walking=0;stroking=visiting=null;
   const dx=inside?floorPoint(x-rx,y-ry)[0]:x-s.x-y+s.y;
   facing=dx<0?-1:1;dir=1;
   const dy=inside?floorPoint(x-rx,y-ry)[1]/roomFarmerScale:(x-s.x+y-s.y)*12;
   const unitScale=276/(s.outfit?74:77);
-  sip={x,y,start:performance.now(),cap,room,unitScale,dx:inside?dx/roomFarmerScale:dx*24,dy};
+  sip={x,y,inside,start:performance.now(),cap,room,unitScale,dx:inside?dx/roomFarmerScale:dx*24,dy};
   sip.length=2500;
   tone(680,.12,"sine",sip.length*.00051);tone(540,.15,"sine",sip.length*.00062);
 }
@@ -60,8 +66,10 @@ function updateDrink(t){
   if(room!==sip.room){sip=null;return}
   if(t-sip.start>=sip.length){
     const gain=Math.max(0,Math.min(15,sip.cap-s.energy));
+    const rec=jarRecord(sip.inside,sip.x,sip.y);
+    if(rec){rec.cups=rec.cupDay===s.day?(rec.cups||0)+1:1;rec.cupDay=s.day}
     sip=null;s.energy+=gain;save();tone(940,.14);
-    jarMessage("สดชื่น! ⚡+"+gain+" • พลังงาน "+s.energy);
+    jarMessage("สดชื่น! ⚡+"+gain+" • พลังงาน "+s.energy+" • ตุ่มนี้เหลือ "+cupsLeft(rec)+" ขันวันนี้");
   }
 }
 function sipTime(){return sip?Math.max(0,Math.min(1,(performance.now()-sip.start)/sip.length)):0}

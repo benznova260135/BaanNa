@@ -133,12 +133,21 @@ function draw() {
     "  ฿" +
     s.money;
 }
+// Full frame rate while the player acts; ambient scenes (wind, water, idle pets) run at ~30 fps.
+let lastInput=0;
+for(const type of ["pointerdown","pointermove","keydown","wheel","touchstart"])
+  addEventListener(type,()=>{lastInput=performance.now()},{passive:true,capture:true});
+function busy(t){
+  return t-lastInput<1500||walking>t||queue.length||ride||action||digging||jarPlacement||
+    Object.keys(keys).length||bursts.some(a=>t<a.hit+600);
+}
 function loop(t) {
   requestAnimationFrame(loop);
   t=performance.now();
   if(sip){updateDrink(t);last=t;draw();return}
   if(planning){if(t-last>40){last=t;draw()}return}
   if(t-last<6)return;
+  if(t-last<32&&!busy(t))return;
   if (!help.open && !panel.open && !document.hidden) {
     s.t += last ? Math.min(0.3, (t - last) / 1000) : 0;
     if (s.t >= 1080) sleepDay();

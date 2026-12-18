@@ -54,7 +54,10 @@ function backup() {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 10000);
 }
+// Set when another tab owns the save or a reload is about to replace it.
+let saveBlocked = false;
 function save() {
+  if (saveBlocked) return;
   try {
     localStorage.baanNaPlay11 = JSON.stringify(s);
     say("บันทึกแล้ว • วันที่ " + s.day);
