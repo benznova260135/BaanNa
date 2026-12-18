@@ -3,7 +3,7 @@ if(!s.demoFarm&&s.pets.length===5){
  s.demoFarm=true;
  for(const key of ["8,8","8,7","7,8","9,8","8,9","5,9","5,7","12,11","7,9","9,7"])s.cleared[key]=1;
  s.food=[12,24,12,12]
- bag.seeds.fill(5)
+ bag.seeds.fill(5,0,5)
  s.pets=s.pets.map((p,i)=>p||baby(i))
  s.pets.forEach((p,i)=>{p.days=[7,21,18,15,12][i];let [x,y]=[[5,9],[5,7],[12,11],[7,9],[9,7]][i];p.yard={x,y,mode:'play',face:i===4?-1:1}})
  equip(0)

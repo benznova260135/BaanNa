@@ -36,6 +36,7 @@ function draw() {
       const targeted=!planning&&aim&&x===aim[0]&&y===aim[1];
       if(p||x===2||targeted)place(u,v);
       if(p||x===2)ground(x,y,n,p);
+      if(p?.kind==="orchard")drawOrchard(p,x,y,u,v,list);
       if(p?.kind==="path")paving(n);
       if (p?.kind === "soil") {
         tile("#754523", 22);
@@ -54,8 +55,8 @@ function draw() {
           );
       }
       if (p?.kind === "plant") {
-        tile(p.wet || rain() ? "#50301899" : "#82542348", 22);
-        list.push([u, v, () => {if(tool===2||tool===3)toolHits.push({tool,x,y,u,v,r:12,h:23});plant(p)}]);
+        tile((p.id===4||p.id===13)&&!p.wilted?"#648789":p.wet||rain()?"#50301899":"#82542348",22);
+        list.push([u, v, () => {if(tool===2||tool===3||tool===8&&p.wilted)toolHits.push({tool,x,y,u,v,r:12,h:23});if(p.wilted)plant(p);else cropArt(p,x,y)}]);
       }
       if (targeted) {
         g.lineWidth = 1.7;
@@ -119,8 +120,7 @@ function draw() {
   let m = Math.floor(s.t) + 360;
   $("stats").textContent =
     (rain() ? "🌧" : "☀️") +
-    " วัน " +
-    s.day +
+    " " +calendarText(true)+
     "  " +
     Math.floor(m / 60) +
     ":" +

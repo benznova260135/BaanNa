@@ -57,8 +57,9 @@ function grass(g,x,y,flowers=false) {
 }
 function plant(p) {
   shade(14);
-  let ripe = p.age >= crops[p.id][3],
-    k = ripe ? 1 : 0.48 + 0.12 * p.age;
+  if(p.wilted){poly("#805027",-12,-8,-3,-5,0,-17,3,-5,12,-9,4,1,-5,1);oval(0,-14,4,2,"#d5a15e");return}
+  let ripe = p.age >= harvestDays(p),
+    k = ripe ? 1 : 0.48 + 0.45*p.age/harvestDays(p);
   g.save();
   g.scale(k, k);
   for (let i = 0; i < 3; i++) {
@@ -83,8 +84,8 @@ function plant(p) {
         -6,
         4,
         5,
-        ["#c2e853", "#ff7546", "#dfa1fe", "#aacc50", "#ffdc69"][p.id],
-        ["#357121", "#921e12", "#71438c", "#356c1b", "#b47e17"][p.id],
+        ["#c2e853", "#ff7546", "#dfa1fe", "#aacc50", "#ffdc69"][p.id]||["#ffb65c","#b8db67","#ff8877"][crops[p.id][4]]||"#c3de78",
+        ["#357121", "#921e12", "#71438c", "#356c1b", "#b47e17"][p.id]||"#70401b",
       );
       oval(j * 7, -11, 3, 1.5, "#325c20");
     }

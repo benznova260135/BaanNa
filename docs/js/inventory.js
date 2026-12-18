@@ -1,6 +1,6 @@
 s.bag ??= {
-  seeds: Array(5).fill(0),
-  goods: Array(5).fill(0),
+  seeds: Array(crops.length).fill(0),
+  goods: Array(crops.length).fill(0),
   gear: [8, 9, 2, 3, 4],
 };
 const bag = s.bag,
@@ -30,6 +30,7 @@ const hints = {
   6: "แตะแปลงมืดข้างฟาร์มเพื่อขยายฟรี",
 };
 for (let t of [10, 11, 12]) if (!bag.gear.includes(t)) bag.gear.push(t);
+for(const list of [bag.seeds,bag.goods])while(list.length<crops.length)list.push(0);
 tool = s.hand ?? 0;
 seed = s.selectedSeed ?? 0;
 function equip(t, id = seed, keepOpen=false) {
@@ -65,7 +66,7 @@ function slot(t, label, fn) {
 }
 function toolbar(){ if(typeof buildBar==="function")buildBar(); }
 function trade(i, n) {
-  let [name, cost, price] = crops[i],
+  let [name, cost] = crops[i], price=marketPrice(i),
     total = n > 0 ? cost * n : price * n;
   if ((n > 0 && s.money < total) || (n < 0 && bag.goods[i] < -n)) return;
   s.money -= total;
@@ -119,7 +120,9 @@ function showBag(shop, notice = "") {
       ? "ซื้อเมล็ดทีละ 1 หรือ 5 เมล็ด • ขายผลผลิตเป็นชุด"
       : "เลือกเมล็ดหรือเครื่องมือเพื่อถือในมือ");
   panel.append(note);
-  crops.forEach(([name, cost, price, days], i) => {
+  choice("📅 "+calendarText()+" • ดูตลาด",farmCalendar);
+  crops.forEach(([name,cost,base,days,seasonId,repeat],i)=>{
+    const price=marketPrice(i);
     let row = document.createElement("div");
     row.className = "row";
     let q = bag.goods[i],
@@ -129,7 +132,7 @@ function showBag(shop, notice = "") {
       name +
       " · " +
       days +
-      " วัน</strong><br>เมล็ด " +
+      " วัน</strong> · "+cropWindow(i)+(repeat?" • ซ้ำ "+repeat+" วัน":" • ครั้งเดียว")+"<br>ขาย ฿"+price+" / หน่วย • "+demandLabel(i)+"<br>เมล็ด " +
       count +
       " / ผลผลิต " +
       q +
