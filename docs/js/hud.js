@@ -50,7 +50,15 @@ function control(label,fn,id){
 }
 const header=document.querySelector("header"), extras=document.createElement("div");
 extras.className="farmExtras";
-extras.append(control("🏺 ตุ่มน้ำ ฿500",jarMenu),control("📅 ฤดูและตลาด",farmCalendar),control("🌱 โรงเรือน",()=>glassMenu()),control("🌳 สวนไม้",()=>orchardMenu()),...header.querySelectorAll("button"),...$("speed").querySelectorAll("button"),
+const seniorToggle=control("",()=>{
+ s.pauseSenior=!s.pauseSenior;
+ updateSeniorLabel();save();say(seniorToggle.textContent);
+});
+function updateSeniorLabel(){
+ seniorToggle.textContent=s.pauseSenior?"🐾 หยุดวัยสัตว์เมื่อโตเต็มวัย":"🐾 สัตว์แก่ตามวัย";
+}
+updateSeniorLabel();
+extras.append(seniorToggle,control("🏺 ตุ่มน้ำ ฿500",jarMenu),control("📅 ฤดูและตลาด",farmCalendar),control("🌱 โรงเรือน",()=>glassMenu()),control("🌳 สวนไม้",()=>orchardMenu()),...header.querySelectorAll("button"),...$("speed").querySelectorAll("button"),
  control("เลือกอาคาร",buildingList),control("🚲 จักรยานของปู่",bike),control("🏡 กลับลาน",yardHome),control("⚙ ตั้งปุ่ม",()=>settings()));
 extras.addEventListener("click",e=>{if(e.target.closest("button"))panel.close()},true);
 function farmMenu(){

@@ -366,6 +366,11 @@ function stride(h,outfit,phase,progress=0,heading=dir,ctx=g,preview=false){
     g.restore();
   }
   const drinking=!preview&&sip;
+  if(!outfit&&!s.shirtOff&&studioArt.hero(g,dir,phase,{
+    pose,item,preview,pat,pulse,hold,drinking,
+    lead:!preview&&(room<0?tethered().length:follow),
+    carryArm:support,cradle,limb
+  })){g.restore();return}
   if(!drinking&&!hold && dir!==0)arm(-1);
   leg(-1);leg(1);
   if(hold){

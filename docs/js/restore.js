@@ -25,7 +25,7 @@ async function restoreSave(input) {
       !Array.isArray(data.bag.gear) ||
       !Array.isArray(data.pets) ||
       data.pets.length < 5 || data.pets.length>40 ||
-      !data.pets.every((p,k)=>p==null||(typeof p.name==="string"&&Number.isInteger(p.days)&&p.days>=0&&Number.isFinite(p.love)&&p.love>=0&&p.love<=100&&(k>=36?k-36:Math.floor(k/5))<limits[petKind(k)][([2,3].includes(data.buildLv?.[petKind(k)])?data.buildLv[petKind(k)]:1)-1])) ||
+      !data.pets.every((p,k)=>p==null||(typeof p.name==="string"&&(p.restDays===undefined||Number.isSafeInteger(p.restDays)&&p.restDays>=0)&&Number.isInteger(p.days)&&p.days>=0&&Number.isFinite(p.love)&&p.love>=0&&p.love<=100&&(k>=36?k-36:Math.floor(k/5))<limits[petKind(k)][([2,3].includes(data.buildLv?.[petKind(k)])?data.buildLv[petKind(k)]:1)-1])) ||
       (!counts(data.food,4)&&!counts(data.food,5)) ||
       !counts(data.products, 2) ||
       !Object.values(data.tiles).every(

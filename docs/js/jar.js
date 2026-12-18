@@ -82,6 +82,7 @@ function silverBowl(ctx){
 let restingJar;
 function drawJar(x,y){
   const t=sip?.x===x&&sip.y===y?sipTime():0;
+  if(studioArt.jar(t))return;
   if(t){paintJar(g,t);return}
   if(!restingJar){
     restingJar=document.createElement('canvas');
