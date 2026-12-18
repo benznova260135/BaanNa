@@ -20,7 +20,7 @@ function flow() {
 function walkable(x,y){
   const k=K(x,y);
   return owned(x,y)&&!river(x,y)&&!house(x,y)&&!yards.has(k)&&
-    !["ditch","pond"].includes(s.tiles[k]?.kind)&&resourceAt(x,y)<0;
+    !["ditch","pond","orchard"].includes(s.tiles[k]?.kind)&&resourceAt(x,y)<0;
 }
 // Test both sides of a diagonal for keyboard, bicycle and tap navigation.
 function openStep(a,b,x,y){
@@ -70,6 +70,11 @@ function perform(x, y) {
   if (outsidePets().some((p) => p.yard.x === x && p.yard.y === y))
     return say("มีสัตว์อยู่ตรงนี้");
   if (!s.energy) return say("พลังหมดแล้ว กดนอนเพื่อพัก");
+  if(p?.kind==="orchard")return say("จัดการไม้ยืนต้นจากเมนูสวนไม้");
+  if(p?.wilted){
+    if(tool!==8)return say("ต้นเหี่ยว • ใช้เคียวกำจัด");
+    s.tiles[k]={kind:"soil"};s.energy--;return say("กำจัดต้นเหี่ยวแล้ว • พร้อมหว่าน");
+  }
   let node = resourceAt(x, y);
   if (node >= 0) return gather(node, k);
   if (tool === 8) {
@@ -93,8 +98,9 @@ function perform(x, y) {
   } else if (tool === 1) {
     if (p?.kind !== "soil") return say("ใช้จอบพรวนดินก่อนหว่าน");
     if (!bag.seeds[seed]) return say("เมล็ดหมด • ซื้อเพิ่มที่ร้านค้า");
+    if(!inSeason(seed))return say("ปลูกได้ช่วง"+cropWindow(seed)+" หรือใช้โรงเรือน");
     bag.seeds[seed]--;
-    s.tiles[k] = { kind: "plant", id: seed, age: 0 };
+    s.tiles[k] = { kind: "plant", id: seed, age: 0, planted:s.day };
     if (!bag.seeds[seed]) tool = s.hand = 0;
     toolbar();
     say("หว่านแล้ว • ถือบัวรดน้ำแล้วกดใช้");
@@ -105,9 +111,9 @@ function perform(x, y) {
     say("รดน้ำแล้ว");
   } else if (tool === 3 && p?.kind === "plant") {
     let [name, , price, days] = crops[p.id];
+    days=harvestDays(p);
     if (p.age < days) return say(name + " • เหลือ " + (days - p.age) + " วัน");
-    s.tiles[k] = { kind: "soil" };
-    bag.goods[p.id]++;
+    s.tiles[k]=harvestPlant(p)||{kind:"soil"};
     say("เก็บ" + name + " เข้ากระเป๋าแล้ว • ขายที่ร้านค้า");
   } else if (tool === 4 && !p && d) {
     if(x===8&&y===8)return say("ลานกลับบ้าน");

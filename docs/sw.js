@@ -1,4 +1,4 @@
-const build="baanna-rpg-79bf2e47-01", files=[
+const build="season-027-01", files=[
  "assets/animals.png",
  "assets/buildings.png",
  "assets/farmer.png",
@@ -31,7 +31,7 @@ const build="baanna-rpg-79bf2e47-01", files=[
  "js/hud.js",
  "js/install.js",
  "js/inventory.js",
- "js/main.js",
+ "js/canopy.js","js/main.js",
  "js/motion.js",
  "js/petStride.js",
  "js/pig.js",
@@ -40,7 +40,7 @@ const build="baanna-rpg-79bf2e47-01", files=[
  "js/resources.js",
  "js/restore.js",
  "js/rooms.js",
- "js/state.js",
+ "js/state.js","js/seasons.js",
  "js/terrain.js",
  "js/toolMotion.js",
  "js/wild.js",

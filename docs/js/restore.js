@@ -17,10 +17,11 @@ async function restoreSave(input) {
       !Number.isFinite(data.t) ||
       !data.land?.[K(F(data.x), F(data.y))] ||
       (data.hits && (typeof data.hits!=="object"||Array.isArray(data.hits)||Object.values(data.hits).some(v=>v!==1&&v!==2))) ||
+      !validExpansion(data) ||
       !data.tiles ||
       typeof data.tiles !== "object" ||
-      !counts(data.bag?.goods, 5) ||
-      !counts(data.bag.seeds, 5) ||
+      (!counts(data.bag?.goods,5)&&!counts(data.bag?.goods,crops.length)) ||
+      (!counts(data.bag.seeds,5)&&!counts(data.bag.seeds,crops.length)) ||
       !Array.isArray(data.bag.gear) ||
       !Array.isArray(data.pets) ||
       data.pets.length < 5 || data.pets.length>40 ||
@@ -37,7 +38,7 @@ async function restoreSave(input) {
       ) ||
       !Object.values(data.tiles).every(
         (p) =>
-          ["soil", "plant", "ditch", "pond", "path"].includes(p.kind) &&
+          ["orchard","soil", "plant", "ditch", "pond", "path"].includes(p.kind) &&
           (p.kind !== "plant" || crops[p.id]),
       ) ||
       (data.materials && !counts(data.materials, 6)) ||
