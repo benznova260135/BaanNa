@@ -120,7 +120,8 @@ for (const i of penKinds) {
   if (q) yards.set(K(...q), i);
 }
 function switchSuit() {
-  s.outfit = 1 - s.outfit;
+  s.outfit=s.shirtOff?0:1-s.outfit;
+  s.shirtOff=false;
   save();
   say(s.outfit ? "ชุดชาวสวน • ผ้าโพกหัวและกระบุง" : "ชุดชาวนา • หมวกสานและเสื้อม่อฮ่อม");
 }

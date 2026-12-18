@@ -1,4 +1,6 @@
+const toolHits=[];
 function draw() {
+  toolHits.length=0;
   clips.clear();leashHand=null;
   if (room >= 0) return indoor();
   let remain = Math.min(
@@ -53,7 +55,7 @@ function draw() {
       }
       if (p?.kind === "plant") {
         tile(p.wet || rain() ? "#50301899" : "#82542348", 22);
-        list.push([u, v, () => plant(p)]);
+        list.push([u, v, () => {if(tool===2||tool===3)toolHits.push({tool,x,y,u,v,r:12,h:23});plant(p)}]);
       }
       if (targeted) {
         g.lineWidth = 1.7;

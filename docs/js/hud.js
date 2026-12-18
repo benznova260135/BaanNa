@@ -10,7 +10,7 @@ function runSlot(t){
  if(room>=0||help.open||panel.open)return;
  if(t>=20)return equip(1,t-20);
  if(t>=0)return equip(t);
- [null,()=>showBag(false),()=>showBag(true),bike,gardenMenu,yardHome,buildingList,()=>setZoom(cameraZoom>1?1:1.5)][-t]();
+ [null,()=>equipment(1),()=>showBag(true),bike,gardenMenu,yardHome,buildingList,()=>setZoom(cameraZoom>1?1:1.5)][-t]();
 }
 function buildBar(){
  const bar=$("bar");bar.replaceChildren();
@@ -27,7 +27,7 @@ function buildBar(){
    b.oncontextmenu=e=>{e.preventDefault();settings(index)};
    bar.append(b);
  });
- bar.append(slot(-1,"🎒 กระเป๋า",()=>showBag(false)),slot(-2,"🏪 ร้านค้า",()=>showBag(true)),slot(-9,"⚙ ตั้งปุ่ม",()=>settings()));
+ bar.append(slot(-1,"🎒 กระเป๋า",()=>equipment(1)),slot(-2,"🏪 ร้านค้า",()=>showBag(true)),slot(-9,"⚙ ตั้งปุ่ม",()=>settings()));
 }
 function settings(start=0){
  keys={};queue=[];
