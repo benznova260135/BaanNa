@@ -256,6 +256,7 @@ function petShop(note = "") {
       "ซื้อ 5 มื้อ ฿" + 5 * c,
       s.money < 5 * c,
       () => {
+        if (s.money < 5 * c) return;
         s.food[i] += 5;
         s.money -= 5 * c;
       },

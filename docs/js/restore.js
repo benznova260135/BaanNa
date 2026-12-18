@@ -42,7 +42,12 @@ async function restoreSave(input) {
           (p.kind !== "plant" || crops[p.id]),
       ) ||
       (data.materials && !counts(data.materials, 6)) ||
-      (data.store && !counts(data.store, 6))
+      (data.store && !counts(data.store, 6)) ||
+      (data.sites && (!Array.isArray(data.sites) || !data.sites.every(
+        (q) => q == null || (Array.isArray(q) && q.length === 2 && q.every(Number.isSafeInteger)),
+      ))) ||
+      (data.buildLv && !Array.isArray(data.buildLv)) ||
+      (data.movedPens && !Array.isArray(data.movedPens))
     )
       throw Error();
     if (
@@ -57,10 +62,22 @@ async function restoreSave(input) {
       return;
     localStorage.setItem("baanNaPlayPrev", JSON.stringify(s));
     localStorage.setItem("baanNaPlay11", JSON.stringify(data));
-    document.onvisibilitychange = null;
-    window.removeEventListener("pagehide",save);
+    saveBlocked = true;
     location.reload();
   } catch {
     alert("นำเข้าไม่ได้ โปรดตรวจไฟล์เซฟ และพื้นที่จัดเก็บ");
   }
 }
+// Importing keeps the replaced save. Swap back to it, keeping the imported one in its place.
+function restorePrevious() {
+  const prev = localStorage.getItem("baanNaPlayPrev");
+  if (!prev) return;
+  let data;
+  try { data = JSON.parse(prev); } catch { return alert("เซฟก่อนนำเข้าเสียหาย กู้คืนไม่ได้"); }
+  if (!confirm("กลับไปใช้เซฟก่อนนำเข้า วันที่ " + data.day + " เงิน " + data.money + " บาท? เซฟปัจจุบันจะเก็บไว้แทน กดซ้ำเพื่อสลับกลับได้")) return;
+  localStorage.setItem("baanNaPlayPrev", JSON.stringify(s));
+  localStorage.setItem("baanNaPlay11", prev);
+  saveBlocked = true;
+  location.reload();
+}
+$("undoImport").hidden = !localStorage.getItem("baanNaPlayPrev");

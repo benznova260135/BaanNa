@@ -1,0 +1,19 @@
+# Profile: baanna_iso_prop · project BaanNa · pin ref_tree_mango.png, ref_rock.png, ref_pond.png
+# Format: asset_name: visual description
+# Handoff item 1: separate tree species and stump damage stages
+banana_tree_full: Thai banana plant clump, three tall stems with wide torn bright green leaves, one hanging bunch of green bananas and a purple banana flower
+banana_tree_cut1: the same Thai banana plant clump with one fresh diagonal machete cut on the front stem, leaves slightly drooping
+banana_tree_cut2: the same Thai banana plant clump with a deep cut through the front stem, two leaves bent and torn
+banana_stump: short cut banana stem stumps with pale fibrous cut faces and a few fallen leaves
+bamboo_clump_full: dense Thai bamboo clump, many tall green and yellow culms with narrow leaves, fallen sheaths at the base
+bamboo_clump_cut: the same bamboo clump with several culms cut at an angle, fresh pale cut tops
+fallen_branch: one fallen dry tree branch with a few brown leaves lying on grass
+tree_stump_stage1: mango tree stump with clean axe notch, small radial cracks on the top
+tree_stump_stage2: the same mango tree stump split by one deep crack, wood chips around
+tree_stump_stage3: the same mango tree stump broken into three wedge pieces, roots exposed
+# Handoff item 3: water without fish, fish as separate sprites
+pond_water_empty: small natural round farm pond, clear teal water with soft ripples and lily pads, mossy stone rim with grass, no animals in the water
+pond_water_dry: the same pond dried in hot season, cracked brown mud bed, mossy stone rim
+tilapia_fish: single Nile tilapia fish seen from above at a slight angle, silver grey with faint stripes, small sprite
+riverbank_straight: straight isometric river segment with flowing teal water and grassy dirt banks on both sides, banks match a 2:1 diamond tile grid
+riverbank_corner: river segment turning 90 degrees, same teal water and grassy dirt banks

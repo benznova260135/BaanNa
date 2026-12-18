@@ -1,0 +1,31 @@
+{
+  "_note": "Payload for update_project_style_guide. Replace project_id with the id returned by create_project.",
+  "project_id": "REPLACE_WITH_BAANNA_PROJECT_ID",
+  "perspective": "isometric",
+  "palette": [
+    "#78a732", "#466b1a", "#c2c647", "#6f9614", "#d8b52b",
+    "#74562b", "#603518", "#2f1306", "#d37c48", "#b15936",
+    "#e2af70", "#efb268", "#482e38", "#9d4133", "#2fb3b8", "#f1d2b5"
+  ],
+  "style_guide": {
+    "art_direction": "Cozy Thai countryside farm game, hand-painted HD 2.5D game sprite, warm saturated colors, soft volumetric shapes, rounded friendly forms, rich texture detail on wood, bamboo, thatch, clay and leaves, readable at small in-game size, rural Isan and central Thai village mood",
+    "lighting": "Warm afternoon sunlight from the upper left, soft ambient fill, gentle warm highlights on top planes, cool slightly darker shading on lower right faces",
+    "proportions": "Characters are super-deformed chibi, about 2.5 heads tall, large head and eyes, short limbs. Props and buildings are slightly chunky and toy-like but keep real-world proportion to the chibi farmer: a door is about 1.4 farmer heights, a mature tree about 2.2 farmer heights",
+    "materials": "Bamboo poles with lashings, woven bamboo walls, dry thatch, weathered teak wood planks, red corrugated or glazed tile roofs, glazed brown clay jars, mossy grey stone, lush tropical leaves, packed dirt and dry straw",
+    "camera_notes": "Fixed elevated orthographic 2:1 isometric game camera, ground footprint is a 2:1 diamond (one map tile is 48x24 px in game), object faces the bottom right, top and two side planes visible, no perspective distortion",
+    "negative_guardrails": "photorealistic, 3D render plastic, pixel art, flat vector icon, anime screenshot, harsh black outlines, dramatic cinematic lighting, perspective vanishing point, top-down 90 degree view, side view, text, watermark, collage, cropped object, multiple objects, floor slab, ground circle",
+    "shading_style": "painted",
+    "line_style": "colored_outline",
+    "outline_mode": "outer",
+    "outline_px": 1,
+    "outline_color": "#3a2414",
+    "style_strength": "strict",
+    "palette_lock_strength": 0.55,
+    "use_style_references": true,
+    "subject_rules": {
+      "human": "Thai farmer chibi with straw hat, indigo mor hom shirt, red and white checkered pha khao ma sash, brown shorts and sandals; feet planted on the ground, shoes attached to feet",
+      "creature": "Cute rounded farm animal, Thai breeds such as buffalo, white Brahman cow, native chicken, pot-bellied pig, Thai dog and cat; body readable from the isometric angle",
+      "environment": "Single natural game prop on a small tuft of grass or dirt, grows from a clear base point at the bottom centre so it sits on the map tile"
+    }
+  }
+}

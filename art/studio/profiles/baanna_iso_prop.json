@@ -1,0 +1,21 @@
+{
+  "profileName": "baanna_iso_prop",
+  "assetCategory": "world_prop",
+  "anchor": "bottom-center",
+  "description": "BaanNa painted HD isometric prop (trees, rocks, crops, furniture) that matches docs/assets/wild30.webp and buildings.png",
+  "mode": "concept",
+  "quant": "nvfp4",
+  "noLightning": true,
+  "easyCache": 0.15,
+  "steps": 20,
+  "cfg": 3.5,
+  "width": 768,
+  "height": 768,
+  "cutout": "birefnet",
+  "exportSize": 256,
+  "padMargin": 16,
+  "pixelArtGrid": 0,
+  "stylePrefix": "orthographic 2:1 isometric game prop, cozy Thai countryside farm game, hand-painted HD 2.5D sprite, warm saturated colors, warm sunlight from the upper left, soft dark brown outline, single freestanding object on a small grass tuft, centered with clear margins on a uniform solid #1B1E24 flat matte background:",
+  "negativePrompt": "photorealistic, pixel art, flat vector, front view, 90-degree overhead, perspective vanishing point, horizon, scenery, large ground tile, cast shadow, multiple objects, collage, text, watermark, cropped edges",
+  "cameraLock": "orthographic 2:1 isometric projection, object faces bottom right"
+}

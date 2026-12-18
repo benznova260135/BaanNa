@@ -66,6 +66,9 @@ function drawWild(x,y,type){
 const fieldAtlas=new Image(),nodeAtlas=new Image();
 fieldAtlas.src="assets/meadow30.webp";
 nodeAtlas.src="assets/wild30.webp";
+// Stump hit stages 0–2: intact, axe notch, split. Same cell size and anchor as wild30 column 4.
+const stumpAtlas=new Image();
+stumpAtlas.src="assets/stump30.webp";
 const fieldWind={next:0,start:0,duration:1,strength:0};
 function seasonGround(){
   const now=performance.now();
@@ -110,7 +113,10 @@ function drawSeasonNode(x,y,type,level,done,broken=false){
   const wind=fieldBreeze(x,y);
   if(col!==3&&row!==1)g.transform(1,0,-wind*(row===0?.055:.26),1,0,0);
   const edges=[0,314,630,942,1254],scale=628/1254;
-  g.drawImage(nodeAtlas,edges[col]*scale,[0,334,626][row]*scale,
+  if(type===1&&!broken&&stumpAtlas.naturalWidth){
+    const cell=stumpAtlas.naturalWidth/3;
+    g.drawImage(stumpAtlas,Math.min(2,done)*cell,0,cell,stumpAtlas.naturalHeight,-width/2,4-height,width,height);
+  }else g.drawImage(nodeAtlas,edges[col]*scale,[0,334,626][row]*scale,
     (edges[col+1]-edges[col])*scale,[312,268,284][row]*scale,-width/2,4-height,width,height);
   if(type===0&&col<3&&Math.abs(wind)>.28){
     const f=(performance.now()/1450+hash(x,y)+1)%1;
