@@ -48,6 +48,8 @@ function drawWild(x,y,type){
   const kind=type===0&&tree(x,y)?6:type;
   const variant=Math.floor((hash(x-43,y+53)+.5)*(kind===-1?8:kind===0?3:kind===2||kind===3?2:1));
   const {canvas,r,h}=wildSprite(kind,variant,kind===-1&&level>1);
+  const needed=type===-1?8:resources[type]?.[2];
+  if(tool===needed)toolHits.push({tool,x,y,u:W/2+(x-y-camX+camY)*24,v:H/2+(x+y-camX-camY)*12,r:r*factor*.8,h:h*factor});
   g.drawImage(canvas,-r*factor,-h*factor,2*r*factor,(h+11)*factor);
   if(done){
     const yOffset=-[25,70,16,21,34,18,38,80][kind+1]*factor-4;

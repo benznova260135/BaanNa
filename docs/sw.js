@@ -1,4 +1,4 @@
-const build="116e83c182552385", files=[
+const build="baanna-rpg-79bf2e47-01", files=[
  "assets/animals.png",
  "assets/buildings.png",
  "assets/farmer.png",

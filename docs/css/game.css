@@ -516,3 +516,24 @@ body:not(.inside) header{width:auto;max-width:none;margin:0}#panel button:disabl
 .inside #zoomControls #zoomLevel{width:48px;font-size:12px}
 @media(max-height:520px){.inside #roomUI section{max-height:96px}.inside #zoomControls{top:44px;flex-direction:column}}
 @media(max-height:440px){#zoomControls{top:44%;right:5px}#zoomControls button{height:34px}}
+
+#panel:has(.pack){background:#fcf0ce;border:4px solid #704026;padding:9px;width:min(96vw,570px);max-height:94dvh;overflow:auto}
+.pack{display:grid;gap:9px;color:#513216}
+.packTop,.packFoot,.pack nav{display:flex;align-items:center;gap:5px}
+.packTop{background:#21493c;color:#fff1c5;border-radius:11px;padding:6px 9px}
+.packTop b{background:none;box-shadow:none;border:0;padding:0;font-size:17px}
+.packTop span{margin-left:auto;color:#ffdf87}
+#panel .pack button{margin:0;min-height:43px;line-height:1.25;padding:5px;color:#513216;box-shadow:0 2px #63341b;border:1px solid #976133;font-size:13px}
+.paper{display:grid;grid-template-columns:48% 1fr;align-items:center;padding:8px;gap:8px;background:radial-gradient(ellipse at 24% 42%,#fff8cc 4%,#e6bc77 65%,#c58a4d);border-radius:14px;border:2px solid #a66934}
+#panel .paper>canvas{width:100%;height:clamp(142px,29dvh,240px);object-fit:contain;margin:0;touch-action:pan-y}
+.worn{display:grid;gap:10px}
+#panel .worn button{display:flex;align-items:center;text-align:left;gap:6px;min-height:60px;background:#fff6db}
+#panel .pack button canvas{display:block;width:36px;height:36px;margin:auto;touch-action:pan-y;flex:none}
+#panel .worn button canvas{margin:0}
+.pack nav button,.packFoot button{flex:1}
+#panel .pack nav [aria-pressed=true],#panel .packFoot button:last-child{background:#245342;color:#ffedb7}
+.packGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:8px;background:#684125;border-radius:12px;color:#ffecd0;min-height:82px}
+.packGrid:not(:has(button)){display:flex;align-items:center;justify-content:center}
+#panel .packGrid button{min-height:67px;background:linear-gradient(#fff8dd,#edc98c)}
+#panel .pack button:active{transform:translateY(2px)}
+@media(max-width:470px){.packGrid{grid-template-columns:repeat(4,minmax(0,1fr))}.packTop b{font-size:14px}#panel .pack button{font-size:12px}.packTop span{font-size:11px}}

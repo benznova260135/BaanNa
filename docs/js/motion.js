@@ -10,6 +10,7 @@ let camX = s.x,
   action = null,
   fast = false,
   audioCtx;
+const cotton=document.createElement("canvas");
 const sheet = document.createElement("canvas"),
   actor = new Image();
 sheet.width=0;
@@ -23,6 +24,17 @@ actor.onload = () => {
     pixels.data[i] = Math.max(0, (pixels.data[i] - 125) * 2.6);
   ct.putImageData(pixels, 0, 0);
   prepareFaces(ct);
+  // A light cotton undershirt uses the same torso and sleeve shading.
+  cotton.width=sheet.width;cotton.height=280;
+  const base=ct.getImageData(0,0,cotton.width,280),rgba=base.data;
+  for(let k=136*cotton.width*4;k<205*cotton.width*4;k+=4){
+    const r=rgba[k],b=rgba[k+2];
+    if(b>r+6&&b>38){
+      const v=Math.min(250,93+b*1.25);
+      rgba[k]=v;rgba[k+1]=v*.94;rgba[k+2]=v*.8;
+    }
+  }
+  cotton.getContext("2d").putImageData(base,0,0);
 };
 actor.src = "assets/walking.png";
 function soundReady() {
@@ -129,7 +141,7 @@ c.onpointerdown = (e) => {
   fingers.set(e.pointerId,e);
   clearFarmTap();
   if(fingers.size>1){
-    cancelGround();
+    cancelStep();cancelGround();
     pinch={distance:fingerDistance(),zoom:cameraZoom};
     return;
   }
@@ -149,14 +161,14 @@ function farmPointer(e,tap=false,hold=false){
     const pet=outsidePets().map(p=>({p,...animalBounds.get(p)}))
       .filter(b=>Math.abs(px-b.u)<b.size*.45 && py<=b.v+3 && py>b.v-b.size*.87)
       .sort((a,b)=>b.v-a.v)[0]?.p;
-    if (pet) return petMenu(pet);
+    if(pet){cancelStep();return petMenu(pet)}
   }
   visiting=null;
   if(heldPet())return travel(...focusTile);
   const [x,y]=focusTile;
   if(tool && tool!==6 && !digging && !ride && !house(x,y) && !yards.has(K(x,y)) && s.tiles[K(x,y)]?.kind!=="pond")
-    return hold?useHand(focusTile):tap?travel(x,y):touchGround(e,focusTile);
-  use(...focusTile);
+    return hold?useHand(focusTile):tap?tapOrUse(focusTile,e.clientX,e.clientY):touchGround(e,focusTile);
+  cancelStep();use(...focusTile);
 };
 function use(x, y) {
   queue = [];
@@ -228,6 +240,7 @@ const torsoEdges=[
 
 function stride(h,outfit,phase,progress=0,heading=dir,ctx=g,preview=false){
   const g=ctx;
+  const fabric=s.shirtOff&&!outfit?cotton:sheet;
   const item=preview?tool:room<0&&!heldPet()&&(action?.t||tool);
   const pose=item && item!==6 ? toolPose(item,progress,heading):null;
   if(pose && !action && phase!==null){
@@ -275,7 +288,7 @@ function stride(h,outfit,phase,progress=0,heading=dir,ctx=g,preview=false){
     g.clip(new Path2D(outfit?
       'M132 138 Q145 144 134 163 L123 176 Q126 199 108 204 Q87 199 98 182 L113 159 Q116 143 132 138Z':
       'M143 146 Q155 153 144 165 L131 186 Q134 203 118 207 Q99 201 109 185 L124 164 Q126 149 143 146Z'));
-    g.drawImage(sheet,90,560*outfit+136,68,75,90,136,68,75);
+    g.drawImage(fabric,90,560*outfit+136,68,75,90,136,68,75);
     g.restore();
   }
   function leg(sign){
@@ -367,7 +380,7 @@ function stride(h,outfit,phase,progress=0,heading=dir,ctx=g,preview=false){
   if(outfit && dir===0)g.rect(-86,130,57,31);
   if(outfit && dir===1)g.rect(-34,163,24,32);
   g.clip();
-  g.drawImage(sheet,cx-120,560*outfit+2,240,205,-120,0,240,205);
+  g.drawImage(fabric,cx-120,560*outfit+2,240,205,-120,0,240,205);
   g.restore();
   if(hold && dir<3)cradle();
   if(dir===0) arm(-1);

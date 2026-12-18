@@ -32,7 +32,7 @@ const hints = {
 for (let t of [10, 11, 12]) if (!bag.gear.includes(t)) bag.gear.push(t);
 tool = s.hand ?? 0;
 seed = s.selectedSeed ?? 0;
-function equip(t, id = seed) {
+function equip(t, id = seed, keepOpen=false) {
   if(t && heldPet())return petMenu(heldPet());
   visiting=null;
   ride = 0;
@@ -42,10 +42,10 @@ function equip(t, id = seed) {
   action=null;
   tool = s.hand = t;
   seed = s.selectedSeed = id;
-  panel.close();
+  if(!keepOpen)panel.close();
   toolbar();
   save();
-  say(t===12?hints[t]:t && t!==6 ? "ถือ"+handName()+" • E ใช้ตรงหน้า หรือแตะค้างที่ช่อง" : hints[t]);
+  say(t===12?hints[t]:t && t!==6 ? "ถือ"+handName()+" • E ใช้ตรงหน้า หรือแตะสองครั้งที่เป้าหมาย" : hints[t]);
 }
 function slot(t, label, fn) {
   let el = document.createElement("button");
