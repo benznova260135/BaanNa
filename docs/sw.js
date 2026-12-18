@@ -1,4 +1,11 @@
-const build="jar-028-01", files=[
+const build="studio-029-01", files=[
+ "js/studioArt.js",
+ "assets/hero-c.webp",
+ "assets/rice-jar.webp",
+ "assets/life-pets.webp",
+ "assets/life-elder.webp",
+ "assets/life-teen.webp",
+ "assets/life-young.webp",
  "assets/animals.png",
  "assets/buildings.png",
  "assets/farmer.png",

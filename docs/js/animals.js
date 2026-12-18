@@ -214,7 +214,10 @@ function night() {
   s.pets.forEach((_, i) => recall(i));
   s.pets.forEach((p, i) => {
     if (!p) return;
-    if (p.fed === s.day) p.days++;
+    if (p.fed === s.day) {
+      if (s.pauseSenior && age(p,petKind(i)) === 2) p.restDays=(p.restDays||0)+1;
+      else p.days++;
+    }
     else p.love = Math.max(0, p.love - 8);
   });
   carry = false;
@@ -327,7 +330,7 @@ function careUI(note = "") {
     (p
       ? (p.fed === s.day ? "อิ่มแล้ว" : "หิว • " + feedNames[foodId()]) +
         " · ดูแลครบ " +
-        p.days +
+        (p.days + (p.restDays||0)) +
         " วัน"
       : "ยังไม่มีสัตว์ • เลือกซื้อจากตลาด");
 }

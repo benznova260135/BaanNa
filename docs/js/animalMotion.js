@@ -184,6 +184,7 @@ function youngBird(p,j,d,size,phase,amount,now,pleased,tame){
  movement(p).clipPoint=[0,(belly-base-(belly-top)*.52)*k];
 }
 function animalSprite(p,i,size,f,held=false){
+ if(studioArt.pet(p,i,size,f,held))return;
  if(i===6)return drawPig(p,size,f);
  if(!animalReady())return;
  const now=performance.now(),m=movement(p),j=age(p,i);
