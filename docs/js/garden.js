@@ -116,9 +116,34 @@ function pondMenu(x, y) {
   else if (t.fed !== s.day) paid("ให้อาหาร 10 ฿", 10, () => (t.fed = s.day));
   if (!panel.open) panel.showModal();
 }
+// Painted pond without fish; fish are drawn separately so an empty pond stays empty.
+const pondArt=new Image();
+pondArt.src="assets/pond30.webp";
+function drawPondArt(t){
+  const k=.35,w=pondArt.naturalWidth/3,h=pondArt.naturalHeight;
+  // Anchor the water centre on the middle of the 2x2 footprint (12px above the front tile).
+  g.drawImage(pondArt,season()*w,0,w,h,-149.5*k,-12-119*k,w*k,h*k);
+  if(!t?.fish)return;
+  const r=3+t.growth*.7;
+  for(let i=0;i<t.fish;i++){
+    const a=last/(1500+i*260)+i*2.1,dir=Math.cos(a)>0?-1:1;
+    g.save();
+    g.translate(-4+20*Math.sin(a),-13+7*Math.sin(a*1.7+i));
+    g.scale(dir,1);g.globalAlpha=.92;
+    poly("#f09a46",-r,0,-r-3.5,-2.6,-r-3.5,2.6);
+    ball(0,0,r,r*.5,"#fff1d4","#f07a2e");
+    oval(r*.55,-.3,.7,.7,"#362314");
+    g.restore();
+  }
+}
 function drawPond(p, x, y) {
   const t = s.tiles[p.root],
     a = last / 680 + x + y;
+  if(pondArt.naturalWidth){
+    const [px,py]=p.root.split(",").map(Number);
+    if(x===px+1&&y===py+1)drawPondArt(t);
+    return;
+  }
   tile("#2d746d", 25);
   tile(["#4da79a","#40b6bc","#59acae"][season()], [18,24,21][season()]);
   oval(3, 2, 12, 4, "#299ca9");
