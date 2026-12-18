@@ -235,7 +235,7 @@ $("vol").textContent = s.mute ? "🔇" : "🔊";
 // Silhouettes follow the shirt and basket, excluding the baked-in arms.
 const torsoEdges=[
   [[-24,32],[-21,34],[-10,29],[-14,31],[-25,28]],
-  [[-37,28],[-90,30],[-93,11],[-77,18],[-35,39]]
+  [[-37,28],[-90,30],[-93,1],[-77,14],[-35,39]]
 ];
 
 function stride(h,outfit,phase,progress=0,heading=dir,ctx=g,preview=false){
@@ -371,14 +371,27 @@ function stride(h,outfit,phase,progress=0,heading=dir,ctx=g,preview=false){
   }
   else if(pose){g.translate(0,201);g.rotate(dir===0?-pose.bend:pose.bend);g.translate(0,-201);}
   else if(pat){g.translate(0,201);g.rotate(.29+.026*pulse);g.translate(0,-201);}
+  if(outfit && (dir===2 || dir===3)){
+    // Continue the vest behind the cutout for the original forward arm.
+    g.fillStyle='#ab4427';
+    g.fillRect(-15,148,39,42);
+    g.fillStyle='#763321';
+    g.fillRect(21,153,3,37);
+  }
   g.save();
   const [l,r]=torsoEdges[outfit][dir];
   g.beginPath();
   g.rect(-120,0,240,141);
-  g.rect(l,139,r-l,56);
+  // The gardener sheet includes a swinging arm in front of the basket.
+  // Trace the basket rim and vest separately so only arm() draws hands.
+  if(outfit && dir===1){
+    g.moveTo(-90,139);
+    for(const [x,y] of [[30,139],[25,157],[26,194],[-29,194],[-29,153],[-40,161],[-60,185],[-90,185]])g.lineTo(x,y);
+    g.closePath();
+  }else g.rect(l,139,r-l,56);
   g.ellipse(0,190,27,12,0,0,2*Math.PI);
   if(outfit && dir===0)g.rect(-86,130,57,31);
-  if(outfit && dir===1)g.rect(-34,163,24,32);
+
   g.clip();
   g.drawImage(fabric,cx-120,560*outfit+2,240,205,-120,0,240,205);
   g.restore();
