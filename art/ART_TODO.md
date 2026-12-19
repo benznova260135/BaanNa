@@ -14,3 +14,7 @@
 | charge_ring | วงชาร์จพลังเมื่อกดค้าง | กดค้างเครื่องมือตั้งแต่ทักษะระดับ 2 | CSS `#chargeRing` ใน `docs/css/game.css` | วงกลม 58 px สองสถานะ กำลังชาร์จ และเต็ม | `docs/assets/charge_ring.webp` | รอภาพ |
 | grade_badges | ตราเกรด C B A S | มุมช่องกระเป๋าและแถวขายของ | ตัวอักษรใน `docs/js/items.js` | ตรา 20 px สี่แบบ | `docs/assets/grades.webp` | รอภาพ |
 | skill_icons | ไอคอนทักษะเครื่องมือ 7 ชิ้น 5 ระดับ | เมนูทักษะเครื่องมือ | ข้อความ ✓ 🔒 ใน `docs/js/skills.js` | ไอคอน 48 px หรือดาวระดับ | `docs/assets/skills.webp` | รอภาพ |
+| pipe | ท่อไม้ไผ่ 4 แบบ (ตรง โค้ง ตัว T ปลายท่อ) สองสถานะ มีน้ำ และแห้ง | วางบนพื้นเป็นแนวต่อจากคลอง | เส้นวาดใน `docs/js/irrigation.js` (`drawPipe`) | ช่องพื้น 48×24 มุมเดียวกับแปลงดิน | `docs/assets/pipes.webp` | รอภาพ |
+| canal | คลองขุดและตลิ่ง มีน้ำ และแห้ง | ช่องที่ขุดด้วยพลั่ว | สีพื้นใน `docs/js/terrain.js` (`ground`) | ช่องพื้น 48×24 ต่อกันได้ทุกทิศ | `docs/assets/canal.webp` | รอภาพ |
+| bridge | สะพานไม้ข้ามคลอง | ถือที่ปูทางแตะคลอง | แผ่นไม้ใน `docs/js/irrigation.js` (`drawBridge`) | ช่องพื้น 48×24 | `docs/assets/bridge.webp` | รอภาพ |
+| sprinkler | สปริงเกลอร์ระดับ 1 และ 2 พร้อมละอองน้ำ | วางติดท่อหรือคลอง | เสากับหัวใน `docs/js/irrigation.js` (`drawSprinkler`) | ของประกอบสูงประมาณครึ่งตัวชาวนา ฐานกลางล่าง | `docs/assets/sprinkler.webp` | รอภาพ |

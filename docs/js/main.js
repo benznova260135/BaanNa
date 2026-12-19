@@ -39,6 +39,8 @@ function draw() {
       if(p?.kind==="jar")list.push([u,v,()=>drawJar(x,y)]);
       if(p?.kind==="orchard")drawOrchard(p,x,y,u,v,list);
       if(p?.kind==="path")paving(n);
+      if(p?.kind==="pipe")drawPipe(x,y,p);
+      if(p?.kind==="sprinkler")list.push([u,v,()=>drawSprinkler(x,y,p)]);
       if (p?.kind === "soil") {
         tile("#754523", 22);
         tile("#ae7139", 19);

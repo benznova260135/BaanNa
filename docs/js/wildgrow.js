@@ -72,7 +72,7 @@ function nearWork(x, y) {
   for (let a = -1; a <= 1; a++)
     for (let b = -1; b <= 1; b++) {
       const t = s.tiles[K(x + a, y + b)];
-      if (t && t.kind !== "path") return true;
+      if (t && t.kind !== "path" && t.kind !== "pipe") return true;
     }
   return false;
 }

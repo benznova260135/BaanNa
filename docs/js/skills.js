@@ -58,6 +58,12 @@ function nightCare(p, rained, autoWater = false) {
     const add = Math.max(0, Math.min(gain, cap - (p.cw || 0)));
     p.care += add;
     p.cw = (p.cw || 0) + add;
+  } else if (p.wet && p.auto) {
+    // Canal or sprinkler water: no dry penalty, half the hand-watering care.
+    const gain = Math.floor((skillLevel(2) >= 3 ? 8 : 6) / 2), cap = skillLevel(2) >= 3 ? 30 : 24;
+    const add = Math.max(0, Math.min(gain, cap - (p.cw || 0)));
+    p.care += add;
+    p.cw = (p.cw || 0) + add;
   } else if (!p.wet && !rained && !autoWater) p.care -= careGroup(p.id).dry;
   p.care = Math.max(0, Math.min(100, p.care));
 }

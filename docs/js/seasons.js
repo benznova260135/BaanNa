@@ -22,7 +22,7 @@ function advanceFields(){
    nightCare(p,rain());
    if(p.wet||rain())p.age++;
    markReady(p);
-   p.wet=p.hand=false;
+   p.wet=p.hand=p.auto=false;
    if((seasonDay()===30&&!inSeason(p.id,s.day+1))||(p.id===3&&s.day+1-p.planted>=20)){
      p.wilted=true;wilted++;
    }

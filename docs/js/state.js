@@ -111,6 +111,7 @@ function sleepDay() {
   s.day++;
   deferRegrowth();
   if (typeof spawnWild === "function") spawnWild();
+  if (typeof irrigate === "function") irrigate();
   if (room >= 0 && room !== 5) careUI();
   s.t = 0;
   const construction=builderMorning();

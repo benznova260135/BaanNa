@@ -20,7 +20,7 @@ function flow() {
 function walkable(x,y){
   const k=K(x,y);
   return owned(x,y)&&!river(x,y)&&!house(x,y)&&!yards.has(k)&&
-    !["jar","ditch","pond","orchard"].includes(s.tiles[k]?.kind)&&resourceAt(x,y)<0;
+    !["jar","pond","orchard","sprinkler"].includes(s.tiles[k]?.kind)&&!(s.tiles[k]?.kind==="ditch"&&!s.tiles[k].bridge)&&resourceAt(x,y)<0;
 }
 // Test both sides of a diagonal for keyboard, bicycle and tap navigation.
 function openStep(a,b,x,y){
@@ -91,6 +91,9 @@ function perform(x, y) {
     return;
   }
   if (weed(x, y)) return say("ใช้เคียวถาง ก่อนทำแปลง");
+  if (tool === 13) return pipeAction(x, y, k, p);
+  if (tool === 14) return sprinklerAction(x, y, k, p);
+  if (tool === 12 && p?.kind === "ditch") return bridgeAction(k, p);
   if(tool===12){
     if(p&&p.kind!=="path")return say("ปูทางได้เฉพาะช่องดินว่าง");
     if(p)delete s.tiles[k];
