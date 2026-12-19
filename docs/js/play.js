@@ -34,4 +34,3 @@ if(!s.wildGarden){
 }
 tickPets=3500;
 say("I สวมใส่ • แตะพื้นเพื่อเดิน • E ใช้ของตรงหน้า • แตะสองครั้งเพื่อใช้ของ");
-window.addEventListener("pagehide",save);

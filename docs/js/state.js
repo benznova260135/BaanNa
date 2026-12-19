@@ -45,26 +45,38 @@ let tool = 8,
 function say(t) {
   $("msg").textContent = t;
 }
-function backup() {
-  let a = document.createElement("a");
-  a.href = URL.createObjectURL(
-    new Blob([JSON.stringify(s)], { type: "application/json" }),
-  );
-  a.download = "BaanNa-Day" + s.day + ".json";
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
-}
 // Set when another tab owns the save or a reload is about to replace it.
 let saveBlocked = false;
+// The game only writes to storage from the house computer (commitSave).
+// save() is kept at every call site and now only marks unsaved progress.
+let unsaved = !localStorage.baanNaPlay11,
+  savedDay = localStorage.baanNaPlay11 ? s.day : null;
 function save() {
   if (saveBlocked) return;
+  unsaved = true;
+  if (typeof showSaveState === "function") showSaveState();
+}
+function commitSave() {
+  if (saveBlocked) return false;
   try {
+    s.saveVer = 1;
+    s.savedAt = Date.now();
     localStorage.baanNaPlay11 = JSON.stringify(s);
-    say("บันทึกแล้ว • วันที่ " + s.day);
   } catch {
     say("บันทึกไม่ได้ กรุณาตรวจพื้นที่เบราว์เซอร์");
+    return false;
   }
+  unsaved = false;
+  savedDay = s.day;
+  if (typeof showSaveState === "function") showSaveState();
+  say("บันทึกแล้ว • วันที่ " + s.day);
+  return true;
 }
+addEventListener("beforeunload", (e) => {
+  if (!unsaved || saveBlocked) return;
+  e.preventDefault();
+  e.returnValue = "";
+});
 function owned(x, y) {
   return s.land[K(F(x), F(y))];
 }

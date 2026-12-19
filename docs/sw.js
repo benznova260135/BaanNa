@@ -1,4 +1,5 @@
-const build="banana-031-01", files=[
+const build="save-031-01", files=[
+ "js/computer.js",
  "assets/banana31.webp",
  "js/tabs.js",
  "assets/stump30.webp",

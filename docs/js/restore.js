@@ -60,7 +60,8 @@ async function restoreSave(input) {
       )
     )
       return;
-    localStorage.setItem("baanNaPlayPrev", JSON.stringify(s));
+    // Keep the last saved game (not unsaved progress) so the import can be undone.
+    localStorage.setItem("baanNaPlayPrev", localStorage.baanNaPlay11 || JSON.stringify(s));
     localStorage.setItem("baanNaPlay11", JSON.stringify(data));
     saveBlocked = true;
     location.reload();
@@ -75,9 +76,8 @@ function restorePrevious() {
   let data;
   try { data = JSON.parse(prev); } catch { return alert("เซฟก่อนนำเข้าเสียหาย กู้คืนไม่ได้"); }
   if (!confirm("กลับไปใช้เซฟก่อนนำเข้า วันที่ " + data.day + " เงิน " + data.money + " บาท? เซฟปัจจุบันจะเก็บไว้แทน กดซ้ำเพื่อสลับกลับได้")) return;
-  localStorage.setItem("baanNaPlayPrev", JSON.stringify(s));
+  localStorage.setItem("baanNaPlayPrev", localStorage.baanNaPlay11 || JSON.stringify(s));
   localStorage.setItem("baanNaPlay11", prev);
   saveBlocked = true;
   location.reload();
 }
-$("undoImport").hidden = !localStorage.getItem("baanNaPlayPrev");

@@ -64,5 +64,4 @@ onkeyup = (e) => {delete keys[e.key.toLowerCase()];if(/^Key[WASD]$/.test(e.code)
 onblur = () => (keys = {});
 document.onvisibilitychange = () => {
   last = 0;
-  if (document.hidden) save();
 };
