@@ -61,14 +61,14 @@ function frontTile(){
  const b=[1,facing>0?0:1,-facing,facing>0?-1:0,-1][dir];
  return [s.x+a,s.y+b];
 }
-function useHand(tile=frontTile()){
+function useHand(tile=frontTile(),charged=false){
  cancelStep();
  if(room>=0||panel.open||help.open||action)return;
  if(ride)return say("ลงจากจักรยานก่อนใช้ของ");
  if(heldPet())return petMenu(heldPet());
  if(!tool)return equipment();
  visiting=null;
- use(...tile);
+ if(charged)chargedUse(...tile);else use(...tile);
 }
 function toolTarget(tile,x,y){
  const px=x*W/innerWidth,py=y*H/innerHeight;
@@ -112,7 +112,7 @@ function touchGround(e,tile){
  press.timer=setTimeout(()=>{
    if(pressTile!==press)return;
    pressTile=null;
-   useHand(tile);
+   holdUse(tile,press.x,press.y);
  },370);
 }
 function cancelGround(){

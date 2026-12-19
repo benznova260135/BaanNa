@@ -64,10 +64,10 @@ function gather(i, k) {
   // Young spawned trees and bamboo give one unit less until they reach level 2.
   if (node && nodeLevel(node) < 2 && n > 1) n--;
   if (s.levels[t] > 1) n++;
-  s.materials[i] += n;
+  gainItem("m" + i, n, lastNodeGrade);
   if (node) delete s.nodes[k];
   else s.recover[k] = s.day + days;
-  say(item + " +" + n + " • ในกระเป๋า " + s.materials[i]);
+  say(item + " เกรด " + lastNodeGrade + " +" + n + " • ในกระเป๋า " + s.materials[i]);
 }
 function workshop(msg = "วัสดุในคลังใช้ในการอัปเกรดได้") {
   keys = {};

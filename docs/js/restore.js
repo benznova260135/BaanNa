@@ -53,7 +53,9 @@ async function restoreSave(input) {
           [-1, 0, 4, 5, 6].includes(n.t) && Number.isSafeInteger(n.b) &&
           (n.lv === undefined || [1, 2, 3].includes(n.lv)) && (n.r === undefined || Number.isSafeInteger(n.r))))) ||
       (data.carried && (![0, 5, 6].includes(data.carried.t) || !Number.isSafeInteger(data.carried.b))) ||
-      (data.fruit && !(Number.isSafeInteger(data.fruit.banana) && data.fruit.banana >= 0))
+      (data.fruit && !(Number.isSafeInteger(data.fruit.banana) && data.fruit.banana >= 0)) ||
+      (data.skills && (typeof data.skills !== "object" || !Object.entries(data.skills).every(([t, xp]) => skillTools.includes(+t) && Number.isSafeInteger(xp) && xp >= 0))) ||
+      (data.hitDay && (typeof data.hitDay !== "object" || !Object.values(data.hitDay).every(Number.isSafeInteger)))
     )
       throw Error();
     if (

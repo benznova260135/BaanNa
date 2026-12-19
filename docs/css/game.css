@@ -545,3 +545,8 @@ body:not(.inside) header{width:auto;max-width:none;margin:0}#panel button:disabl
 .unitCount{font-weight:bold;color:#7a3e12}
 .unitInfo{display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding:6px 8px;font-size:13px;color:#4a2b12}
 #saveBadge{color:#ffe0a8;background:#7d2e1c}
+/* Hold-to-charge ring */
+#chargeRing{position:fixed;z-index:40;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;pointer-events:none;
+ background:conic-gradient(#ffd24a calc(var(--p,0)*360deg),#00000040 0);-webkit-mask:radial-gradient(circle,transparent 19px,#000 20px);mask:radial-gradient(circle,transparent 19px,#000 20px)}
+#chargeRing.full{background:conic-gradient(#ff8a2a 360deg,#ff8a2a 0);filter:drop-shadow(0 0 6px #ffcf5a)}
+.skillRow{display:block!important;padding:6px 2px;font-size:13px}

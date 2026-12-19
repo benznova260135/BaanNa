@@ -10,13 +10,19 @@ function legacyWildLevel(x,y,type){
   const roll=hash(x+75,y-47)+.5;
   return type===-1?1+Math.floor(roll*3):2+Math.floor(roll*2);
 }
+let lastNodeGrade="C";
 function strikeNode(key,type,name){
   const [x,y]=key.split(",").map(Number);
-  const total=wildLevel(x,y,type);
+  // Axe or hammer at level 5 needs one hit fewer on stumps and big rocks.
+  const total=Math.max(1,wildLevel(x,y,type)-((type===1&&skillLevel(10)>=5)||(type===3&&skillLevel(11)>=5)?1:0));
   const count=(s.hits[key]||0)+1;
   s.energy--;
+  if(count===1)s.hitDay[key]=s.day;
   if(count>=total){
+    // Material grade: finished within one day (+1), last hit charged with skill 3 (+1).
+    lastNodeGrade=grades[(total>1&&s.hitDay[key]===s.day?1:0)+(chargeHit&&skillLevel(tool)>=3?1:0)];
     delete s.hits[key];
+    delete s.hitDay[key];
     return true;
   }
   s.hits[key]=count;

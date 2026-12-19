@@ -84,7 +84,7 @@ function perform(x, y) {
   if (tool === 8) {
     if (!weed(x, y)) return say("ใช้เคียวที่โคนกอวัชพืช");
     if(!strikeNode(k,-1,"หญ้ารก"))return;
-    s.food[1]++;
+    s.food[1] += skillLevel(8) >= 3 ? 2 : 1;
     s.cleared[k] = 1;
     if (s.nodes) delete s.nodes[k];
     say("หญ้า +1 • ใช้จอบพรวนดิน");
@@ -98,14 +98,14 @@ function perform(x, y) {
     s.cleared[k]=1;
     say(p?"รื้อทางแล้ว":"ปูทางแล้ว • ใช้ซ้ำเพื่อรื้อ");
   } else if (tool === 9 && !p) {
-    s.tiles[k] = { kind: "soil" };
+    s.tiles[k] = skillLevel(9) >= 3 ? { kind: "soil", prep: 10 } : { kind: "soil" };
     say("พรวนแล้ว • เลือกเมล็ดจากกระเป๋า");
   } else if (tool === 1) {
     if (p?.kind !== "soil") return say("ใช้จอบพรวนดินก่อนหว่าน");
     if (!bag.seeds[seed]) return say("เมล็ดหมด • ซื้อเพิ่มที่ร้านค้า");
     if(!inSeason(seed))return say("ปลูกได้ช่วง"+cropWindow(seed)+" หรือใช้โรงเรือน");
     bag.seeds[seed]--;
-    s.tiles[k] = { kind: "plant", id: seed, age: 0, planted:s.day };
+    s.tiles[k] = { kind: "plant", id: seed, age: 0, planted:s.day, ...startCare(p.prep || 0) };
     if (!bag.seeds[seed]) tool = s.hand = 0;
     toolbar();
     say("หว่านแล้ว • ถือบัวรดน้ำแล้วกดใช้");
@@ -113,14 +113,16 @@ function perform(x, y) {
   else if (tool === 2 && p?.wet) return say("แปลงนี้รดน้ำแล้ว");
   else if (tool === 2 && p?.kind === "plant" && !p.wet) {
     p.wet = true;
+    p.hand = true;
     say("รดน้ำแล้ว");
   } else if (tool === 3 && p?.kind === "plant") {
     let [name, , price, days] = crops[p.id];
     days=harvestDays(p);
     if (p.age < days) return say(name + " • เหลือ " + (days - p.age) + " วัน");
-    if (!roomFor("bag", "c" + p.id)) return say(bagFullText);
+    if (!roomFor("bag", "c" + p.id, 1, cropGrade(p))) return say(bagFullText);
+    const grade=cropGrade(p);
     s.tiles[k]=harvestPlant(p)||{kind:"soil"};
-    say("เก็บ" + name + " เข้ากระเป๋าแล้ว • ขายที่ร้านค้า");
+    say("เก็บ" + name + " เกรด " + grade + " เข้ากระเป๋าแล้ว • ขายที่ร้านค้า");
   } else if (tool === 4 && !p && d) {
     if(x===8&&y===8)return say("ลานกลับบ้าน");
     s.tiles[k] = { kind: "ditch" };

@@ -9,15 +9,20 @@ const nursery=[0,4,8,12];
 s.glass??={level:0,beds:[],climate:0,auto:true};
 for(const p of Object.values(s.tiles))if(p.kind==="plant")p.planted??=s.day;
 function harvestPlant(p){
- bag.goods[p.id]++;
- return crops[p.id][5]?{...p,again:true,age:0,wet:false}:null;
+ gainItem("c"+p.id,1,cropGrade(p));
+ if(!crops[p.id][5])return null;
+ const next={...p,again:true,age:0,wet:false,hand:false,...startCare()};
+ delete next.rd;
+ return next;
 }
 function advanceFields(){
  let wilted=0;
  for(const p of Object.values(s.tiles)){
    if(p.kind!=="plant"||p.wilted)continue;
+   nightCare(p,rain());
    if(p.wet||rain())p.age++;
-   p.wet=false;
+   markReady(p);
+   p.wet=p.hand=false;
    if((seasonDay()===30&&!inSeason(p.id,s.day+1))||(p.id===3&&s.day+1-p.planted>=20)){
      p.wilted=true;wilted++;
    }
@@ -26,8 +31,10 @@ function advanceFields(){
  for(const p of h.beds){
    if(!p||p.wilted)continue;
    const warm=h.level>=2||crops[p.id][4]<0||h.climate===crops[p.id][4];
+   nightCare(p,false,h.level===3&&h.auto);
    if(warm&&(p.wet||(h.level===3&&h.auto)))p.age++;
-   p.wet=false;
+   markReady(p);
+   p.wet=p.hand=false;
    if(p.id===3&&s.day+1-p.planted>=20)p.wilted=true;
  }
  return wilted;
@@ -90,17 +97,17 @@ function glassMenu(msg=""){
      if(!p){
        const i=Number(select.value);
        if(!select.value||!bag.seeds[i])return glassMenu("เลือกเมล็ดก่อน");
-       h.seed=i;bag.seeds[i]--;h.beds[k]={kind:"plant",id:i,age:0,planted:s.day};
+       h.seed=i;bag.seeds[i]--;h.beds[k]={kind:"plant",id:i,age:0,planted:s.day,...startCare()};
        if(tool===1&&seed===i&&!bag.seeds[i])tool=s.hand=0;
        toolbar();
      }else if(p.wilted){
        if(tool!==8)return glassMenu("ถือเคียวก่อนถางต้นเหี่ยว");
        h.beds[k]=null;
      }else if(ready){
-       if(!roomFor("bag","c"+p.id))return glassMenu(bagFullText);
+       if(!roomFor("bag","c"+p.id,1,cropGrade(p)))return glassMenu(bagFullText);
        h.beds[k]=harvestPlant(p);
      }
-     else if(!p.wet&&!(l===3&&h.auto))p.wet=true;
+     else if(!p.wet&&!(l===3&&h.auto))p.wet=p.hand=true;
      else return;
      s.energy--;save();glassMenu();
    };

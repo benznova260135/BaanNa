@@ -51,7 +51,7 @@ onkeydown = (e) => {
   }
   if(room<0 && ["Space","KeyE","KeyI"].includes(e.code)){
     e.preventDefault();
-    if(!e.repeat) e.code==="KeyI"?equipment():useHand();
+    if(!e.repeat) e.code==="KeyI"?equipment():canCharge()?holdUse(frontTile(),undefined,undefined,performance.now()):useHand();
     return;
   }
   const digit=e.code.match(/^(?:Digit|Numpad)([1-9])$/);

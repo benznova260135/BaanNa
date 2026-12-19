@@ -5,13 +5,16 @@
 const {chromium}=require('playwright');
 const fs=require('fs');
 const days=+(process.argv[2]||120), out=process.argv[3];
+// BAANNA_SKILLS=max starts every tool skill at level 5 to measure the top of the curve.
+const maxSkills=process.env.BAANNA_SKILLS==='max';
 (async()=>{
  const b=await chromium.launch();
  const p=await (await b.newContext({viewport:{width:900,height:600}})).newPage();
  const errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('dialog',d=>d.accept());
  await p.goto(process.env.BAANNA_URL||'http://127.0.0.1:8000/');
  await p.evaluate(()=>{localStorage.clear();});await p.reload();await p.waitForTimeout(1500);
- const result=await p.evaluate(async(days)=>{
+ const result=await p.evaluate(async([days,maxSkills])=>{
+  if(maxSkills&&typeof skillTools!=='undefined')for(const t of skillTools)s.skills[t]=300;
   const quiet=()=>{if(panel.open)panel.close();if(room>=0)leave();};
   // Plot candidates: free owned tiles near the house, nearest first.
   const plan=[];
@@ -30,7 +33,7 @@ const days=+(process.argv[2]||120), out=process.argv[3];
    const start={money:s.money,energy:s.energy};let spent=0,harvested=0,sold=0;
    // Sell everything.
    // Same arithmetic as trade() without rebuilding the shop panel.
-   crops.forEach((_,i)=>{const n=bag.goods[i];if(n>0){const v=marketPrice(i)*n;s.money+=v;bag.goods[i]=0;sold+=v;}});
+   crops.forEach((_,i)=>{const n=bag.goods[i];if(n>0){if(typeof sellCrop==='function'){sold+=sellCrop(i);return;}const v=marketPrice(i)*n;s.money+=v;bag.goods[i]=0;sold+=v;}});
    const tiles=plan.slice(0,plots).map(([x,y])=>[x,y,s.tiles[K(x,y)]]);
    for(const [x,y,t] of tiles){
     if(!s.energy)break;
@@ -62,7 +65,7 @@ const days=+(process.argv[2]||120), out=process.argv[3];
    quiet();sleepDay();
   }
   return daily;
- },days);
+ },[days,maxSkills]);
  const bySeason=[];
  for(let i=0;i<result.length;i+=30){const part=result.slice(i,i+30);
   bySeason.push({days:part[0].day+'-'+part[part.length-1].day,avgIncome:Math.round(part.reduce((a,b)=>a+b.income,0)/part.length),

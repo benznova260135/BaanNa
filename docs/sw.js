@@ -1,4 +1,5 @@
-const build="units-031-01", files=[
+const build="skills-031-02", files=[
+ "js/skills.js",
  "js/items.js",
  "js/wildgrow.js",
  "js/computer.js",
