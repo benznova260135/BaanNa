@@ -10,7 +10,8 @@ const wildTypes = {
 };
 const bigNodes = new Set([0, 1, 2, 3, 5, 6]);
 const bananaPrice = 20, bananaRegrow = 5;
-const moveFees = { 0: 80, 5: 30, 6: 80 };
+// Moving a plant costs only the farmer's energy: bigger plants take more digging.
+const moveEnergy = { 0: 12, 5: 8, 6: 10 };
 s.fruit ??= { banana: 0 };
 s.carried ??= null;
 
@@ -24,7 +25,7 @@ function nodeLevel(n) {
   return 1;
 }
 function transplantable(type) {
-  return type in moveFees;
+  return type in moveEnergy;
 }
 function ownedTiles() {
   const out = [];
@@ -178,13 +179,12 @@ function bananaAction(k) {
 }
 function digUpTree(k, type) {
   if (s.carried) return say("ถือต้นไม้อยู่แล้ว • ปลูกต้นเดิมก่อน");
-  const fee = moveFees[type], name = wildTypes[type].name;
-  farmDialog("🌱 ขุดล้อมย้าย" + name, "ค่าขุดล้อม ฿" + fee + " • ใช้พลังงาน 5 • ปลูกลงช่องว่างในที่ดินของเราด้วยพลั่ว");
-  choice("ขุดล้อม ฿" + fee, () => {
+  const cost = moveEnergy[type], name = wildTypes[type].name;
+  farmDialog("🌱 ขุดล้อมย้าย" + name, "ใช้พลังงาน " + cost + " • พลังงานตอนนี้ " + s.energy + " • ปลูกลงช่องว่างในที่ดินของเราด้วยพลั่ว");
+  choice("ขุดล้อม ⚡" + cost, () => {
     const n = s.nodes[k];
-    if (!n || n.t !== type || s.money < fee || s.energy < 5 || s.carried) return farmDialog("ขุดล้อมไม่ได้", "ต้องมีเงิน ฿" + fee + " และพลังงาน 5");
-    s.money -= fee;
-    s.energy -= 5;
+    if (!n || n.t !== type || s.energy < cost || s.carried) return farmDialog("ขุดล้อมไม่ได้", "ต้องมีพลังงานอย่างน้อย " + cost);
+    s.energy -= cost;
     s.carried = { t: n.t, b: n.b, ...(n.lv ? { lv: n.lv } : {}), ...(n.r ? { r: n.r } : {}) };
     delete s.nodes[k];
     delete s.hits[k];
@@ -192,7 +192,7 @@ function digUpTree(k, type) {
     save();
     showCarried();
     say("ขุดล้อม" + name + "แล้ว • ถือพลั่วแตะช่องว่างเพื่อปลูก");
-  }).disabled = s.money < fee || s.energy < 5;
+  }).disabled = s.energy < cost;
 }
 function plantCarried(x, y) {
   const k = K(x, y), c = s.carried;
