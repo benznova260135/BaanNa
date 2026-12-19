@@ -96,7 +96,10 @@ function glassMenu(msg=""){
      }else if(p.wilted){
        if(tool!==8)return glassMenu("ถือเคียวก่อนถางต้นเหี่ยว");
        h.beds[k]=null;
-     }else if(ready)h.beds[k]=harvestPlant(p);
+     }else if(ready){
+       if(!roomFor("bag","c"+p.id))return glassMenu(bagFullText);
+       h.beds[k]=harvestPlant(p);
+     }
      else if(!p.wet&&!(l===3&&h.auto))p.wet=true;
      else return;
      s.energy--;save();glassMenu();

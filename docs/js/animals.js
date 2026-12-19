@@ -384,6 +384,7 @@ function care(act) {
     if (a < 2) return careUI("รอให้โตเต็มวัยก่อน");
     if (p.fed !== d) return careUI("ต้องให้อาหารก่อน");
     if (p.got === d) return careUI("เก็บวันนี้แล้ว");
+    if (!roomFor("bag", i === 0 ? "egg" : "milk")) return careUI(bagFullText);
     p.got = d;
     s.products[i === 0 ? 0 : 1]++;
     text = "เก็บ" + (i ? "นม" : "ไข่") + " 1 หน่วย • ขายได้ที่ตลาด";

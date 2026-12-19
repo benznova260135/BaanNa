@@ -537,3 +537,11 @@ body:not(.inside) header{width:auto;max-width:none;margin:0}#panel button:disabl
 #panel .packGrid button{min-height:67px;background:linear-gradient(#fff8dd,#edc98c)}
 #panel .pack button:active{transform:translateY(2px)}
 @media(max-width:470px){.packGrid{grid-template-columns:repeat(4,minmax(0,1fr))}.packTop b{font-size:14px}#panel .pack button{font-size:12px}.packTop span{font-size:11px}}
+/* Item units in the bag grid */
+#panel .packGrid .unit{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:67px;font-size:12px;overflow:hidden}
+.packGrid .unit.empty{display:block;min-height:67px;border:1px dashed #c89a62;border-radius:8px;background:#ffffff10}
+.unitIcon{font-size:22px;line-height:1}
+.unitName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.unitCount{font-weight:bold;color:#7a3e12}
+.unitInfo{display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding:6px 8px;font-size:13px;color:#4a2b12}
+#saveBadge{color:#ffe0a8;background:#7d2e1c}

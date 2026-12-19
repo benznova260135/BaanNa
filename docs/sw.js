@@ -1,4 +1,5 @@
-const build="wild-031-02", files=[
+const build="units-031-01", files=[
+ "js/items.js",
  "js/wildgrow.js",
  "js/computer.js",
  "assets/banana31.webp",

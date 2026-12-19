@@ -58,6 +58,7 @@ function gather(i, k) {
   if (tool !== t) return say(name + " • ใช้" + gear[t]);
   if (s.levels[t] < lvl)
     return say("ต้องอัปเกรด" + gear[t] + " ในกระเป๋า → คลังและงานช่าง");
+  if (!roomFor("bag", "m" + i, n + 1)) return say(bagFullText);
   if(!strikeNode(k,i,name))return;
   const node = s.nodes?.[k];
   // Young spawned trees and bamboo give one unit less until they reach level 2.
@@ -92,37 +93,25 @@ function workshop(msg = "วัสดุในคลังใช้ในกา�
     panel.append(div);
   }
   if(room<0)choice("🔨 ช่างชิด · ย้ายและขยายอาคาร",buildingList);
-  row(msg, [
+  row(msg + " • คลัง " + usedSlots("store") + "/" + slotCapacity("store") + " ช่อง • กระเป๋า " + usedSlots("bag") + "/" + slotCapacity("bag"), [
     [
       "ฝากทั้งหมด",
-      true,
-      () =>
-        s.materials.forEach((n, i) => {
-          s.store[i] += n;
-          s.materials[i] = 0;
-        }),
+      slotsOf("bag").length > 0,
+      () => {
+        for (let i = slotsOf("bag").length - 1; i >= 0; i--) moveUnit("bag", "store", i);
+      },
     ],
   ]);
-  resources.forEach(([name, item], i) =>
-    row(item + " • พก " + s.materials[i] + " / คลัง " + s.store[i], [
-      [
-        "ฝาก 1",
-        s.materials[i],
-        () => {
-          s.materials[i]--;
-          s.store[i]++;
-        },
-      ],
-      [
-        "ถอน 1",
-        s.store[i],
-        () => {
-          s.store[i]--;
-          s.materials[i]++;
-        },
-      ],
-    ]),
-  );
+  // Store units, one row per slot. Withdrawals stop when the bag has no room.
+  slotsOf("store").forEach((u, i) => {
+    const info = itemInfo(u.id);
+    row(info.icon + " " + info.name + " เกรด " + u.g + " • คลัง " + u.n + " / พก " + countItem("bag", u.id, u.g), [
+      ["ถอน 1", roomFor("bag", u.id, 1, u.g), () => {
+        if (addItem("bag", u.id, 1, u.g)) { u.n--; if (!u.n) slotsOf("store").splice(i, 1); }
+      }],
+      ["ถอนทั้งช่อง", roomFor("bag", u.id, 1, u.g), () => moveUnit("store", "bag", i)],
+    ]);
+  });
   for (let t of [10, 11]) {
     let need = recipes[t],
       lv = s.levels[t];

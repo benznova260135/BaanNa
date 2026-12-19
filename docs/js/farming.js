@@ -118,6 +118,7 @@ function perform(x, y) {
     let [name, , price, days] = crops[p.id];
     days=harvestDays(p);
     if (p.age < days) return say(name + " • เหลือ " + (days - p.age) + " วัน");
+    if (!roomFor("bag", "c" + p.id)) return say(bagFullText);
     s.tiles[k]=harvestPlant(p)||{kind:"soil"};
     say("เก็บ" + name + " เข้ากระเป๋าแล้ว • ขายที่ร้านค้า");
   } else if (tool === 4 && !p && d) {

@@ -163,6 +163,7 @@ function bananaAction(k) {
   const n = s.nodes[k];
   if (tool === 3) {
     if (n.r > s.day) return say("กอกล้วย • อีก " + (n.r - s.day) + " วันจะเก็บได้");
+    if (!roomFor("bag", "banana")) return say(bagFullText);
     s.fruit.banana++;
     n.r = s.day + bananaRegrow;
     s.energy--;
@@ -179,6 +180,7 @@ function bananaAction(k) {
 }
 function digUpTree(k, type) {
   if (s.carried) return say("ถือต้นไม้อยู่แล้ว • ปลูกต้นเดิมก่อน");
+  if (usedSlots("bag") >= slotCapacity("bag")) return say("ต้นไม้ที่ขุดใช้ 1 ช่องในกระเป๋า • " + bagFullText);
   const cost = moveEnergy[type], name = wildTypes[type].name;
   farmDialog("🌱 ขุดล้อมย้าย" + name, "ใช้พลังงาน " + cost + " • พลังงานตอนนี้ " + s.energy + " • ปลูกลงช่องว่างในที่ดินของเราด้วยพลั่ว");
   choice("ขุดล้อม ⚡" + cost, () => {
