@@ -155,7 +155,7 @@ function unitButton(u, onclick) {
   b.innerHTML = '<span class="unitIcon"></span><span class="unitName"></span><span class="unitCount"></span>';
   b.querySelector(".unitIcon").textContent = info.icon;
   b.querySelector(".unitName").textContent = info.name;
-  b.querySelector(".unitCount").textContent = "×" + u.n + (u.g !== "C" ? " • " + u.g : "");
+  b.querySelector(".unitCount").textContent = "×" + u.n + (u.g !== "C" ? " • " + (u.id[0] === "o" && typeof stars === "object" ? stars[u.g] : u.g) : "");
   b.title = info.kind + " เกรด " + u.g;
   b.onclick = onclick;
   return b;

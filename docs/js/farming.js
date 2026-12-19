@@ -110,7 +110,7 @@ function perform(x, y) {
     if (!bag.seeds[seed]) return say("เมล็ดหมด • ซื้อเพิ่มที่ร้านค้า");
     if(!inSeason(seed))return say("ปลูกได้ช่วง"+cropWindow(seed)+" หรือใช้โรงเรือน");
     bag.seeds[seed]--;
-    s.tiles[k] = { kind: "plant", id: seed, age: 0, planted:s.day, ...startCare(p.prep || 0) };
+    s.tiles[k] = { kind: "plant", id: seed, age: 0, planted:s.day, ...startCare((p.prep || 0) + (typeof sowFertilizer === "function" ? sowFertilizer() : 0)) };
     if (!bag.seeds[seed]) tool = s.hand = 0;
     toolbar();
     say("หว่านแล้ว • ถือบัวรดน้ำแล้วกดใช้");

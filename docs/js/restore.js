@@ -59,6 +59,11 @@ async function restoreSave(input) {
       (data.forage && (typeof data.forage !== "object" || !Object.values(data.forage).every((t) => [0, 1, 2, 3, 4].includes(t)))) ||
       (data.events && (!Array.isArray(data.events) || !data.events.every((e) => e && typeof e.scope === "string" && Number.isFinite(e.mult) && e.mult > 0 &&
         Number.isSafeInteger(e.start) && Number.isSafeInteger(e.end) && typeof e.label === "string"))) ||
+      (data.stations && (typeof data.stations !== "object" || !Object.entries(data.stations).every(([type, st]) =>
+        type in stationTypes && st && [1, 2, 3].includes(st.lv) && Array.isArray(st.jobs) &&
+        st.jobs.every((j) => j && Number.isSafeInteger(j.done) && grades.includes(j.g) &&
+          (j.fert || (j.pack != null ? Number.isInteger(j.pack) && j.pack >= 0 && j.pack < processedGoods.length && Number.isSafeInteger(j.n) : processRecipes[j.r])))))) ||
+      (data.brand !== undefined && (typeof data.brand !== "string" || data.brand.length > 20)) ||
       (data.kits && !(Number.isSafeInteger(data.kits.sprinkler) && data.kits.sprinkler >= 0)) ||
       (data.hitDay && (typeof data.hitDay !== "object" || !Object.values(data.hitDay).every(Number.isSafeInteger)))
     )

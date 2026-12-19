@@ -24,6 +24,8 @@ function computerMenu() {
   choice("💾 บันทึกเกม", () => { if (commitSave()) computerMenu(); });
   choice(copy ? "📤 ส่งออกเซฟล่าสุด วันที่ " + copy.day : "📤 ส่งออก (ยังไม่มีเซฟ)", () => exportSaved()).disabled = !copy;
   choice("📥 นำเข้าไฟล์เซฟ", () => $("restore").click());
+  if (typeof registerBrand === "function")
+    choice(s.brand ? "🏷 ตราสินค้า: " + s.brand : "🏷 ลงทะเบียนตราสินค้า OTOP ฿" + brandFee, () => registerBrand()).disabled = !!s.brand || s.money < brandFee;
   if (localStorage.getItem("baanNaPlayPrev")) choice("↩ กลับไปเซฟก่อนนำเข้า", restorePrevious);
   choice("ปิด ×", () => panel.close());
   if (!panel.open) panel.showModal();
