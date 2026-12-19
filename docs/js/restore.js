@@ -47,7 +47,13 @@ async function restoreSave(input) {
         (q) => q == null || (Array.isArray(q) && q.length === 2 && q.every(Number.isSafeInteger)),
       ))) ||
       (data.buildLv && !Array.isArray(data.buildLv)) ||
-      (data.movedPens && !Array.isArray(data.movedPens))
+      (data.movedPens && !Array.isArray(data.movedPens)) ||
+      (data.nodes && (typeof data.nodes !== "object" || Array.isArray(data.nodes) ||
+        !Object.entries(data.nodes).every(([k, n]) => /^-?\d+,-?\d+$/.test(k) && n &&
+          [-1, 0, 4, 5, 6].includes(n.t) && Number.isSafeInteger(n.b) &&
+          (n.lv === undefined || [1, 2, 3].includes(n.lv)) && (n.r === undefined || Number.isSafeInteger(n.r))))) ||
+      (data.carried && (![0, 5, 6].includes(data.carried.t) || !Number.isSafeInteger(data.carried.b))) ||
+      (data.fruit && !(Number.isSafeInteger(data.fruit.banana) && data.fruit.banana >= 0))
     )
       throw Error();
     if (

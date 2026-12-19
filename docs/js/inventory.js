@@ -121,6 +121,16 @@ function showBag(shop, notice = "") {
       : "เลือกเมล็ดหรือเครื่องมือเพื่อถือในมือ");
   panel.append(note);
   choice("📅 "+calendarText()+" • ดูตลาด",farmCalendar);
+  if (shop) {
+    const bunches = s.fruit?.banana || 0;
+    choice("🍌 กล้วยหวี ×" + bunches + " • ขายทั้งหมด ฿" + bananaPrice * bunches, () => {
+      if (!s.fruit.banana) return;
+      s.money += bananaPrice * s.fruit.banana;
+      s.fruit.banana = 0;
+      save();
+      showBag(true, "ขายกล้วยแล้ว • ฿" + bananaPrice + " ต่อหวี");
+    }).disabled = !bunches;
+  }
   crops.forEach(([name,cost,base,days,seasonId,repeat],i)=>{
     const price=marketPrice(i);
     let row = document.createElement("div");

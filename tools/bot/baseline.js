@@ -56,7 +56,7 @@ const days=+(process.argv[2]||120), out=process.argv[3];
     if(t){const used=act(x,y,t);spent+=used;if(!used){plan.splice(plots,1);}continue;}
     if(s.tiles[k]?.kind==='soil')plots++;else plan.splice(plots,1);
    }
-   let nodes=[0,0,0,0,0,0],weeds=0;
+   let nodes=[0,0,0,0,0,0,0],weeds=0;
    for(let x=0;x<16;x++)for(let y=0;y<16;y++){const r=resourceAt(x,y);if(r>=0)nodes[r]++;else if(weed(x,y))weeds++;}
    daily.push({day:s.day,money:s.money,income:sold,harvested,energyUsed:start.energy-s.energy,plots,nodes,weeds});
    quiet();sleepDay();

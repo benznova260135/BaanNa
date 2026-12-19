@@ -86,7 +86,11 @@ function river(x, y) {
 function house(x, y) {
   return x >= 8 && x <= 11 && y >= 2 && y <= 5;
 }
+// The four starting banana clumps were fixed tiles. After migration they are banana nodes.
 function tree(x, y) {
+  return !s.nodes && legacyTree(x, y);
+}
+function legacyTree(x, y) {
   return ((x===4&&[3,11,13].includes(y))||(x===13&&y===6)) && !s.cleared[K(x,y)] && !s.tiles[K(x,y)] && !(s.recover[K(x,y)]>s.day);
 }
 function fixed(x, y) {
@@ -106,6 +110,7 @@ function sleepDay() {
   const wilted=advanceFields();
   s.day++;
   deferRegrowth();
+  if (typeof spawnWild === "function") spawnWild();
   if (room >= 0 && room !== 5) careUI();
   s.t = 0;
   const construction=builderMorning();
@@ -123,6 +128,7 @@ function buy(x, y) {
   if (!dirs.some(([a, b]) => s.land[K(x + a, y + b)]))
     return say("เลือกแปลงที่ติดกับที่เดิม");
   s.land[K(x, y)] = 1;
+  if (typeof seedChunk === "function") seedChunk(x, y);
   save();
   say("เพิ่มพื้นที่ 16 × 16 ช่อง • รวม " + Object.keys(s.land).length * 256 + " ช่อง");
 }

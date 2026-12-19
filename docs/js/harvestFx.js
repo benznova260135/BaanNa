@@ -16,7 +16,7 @@ function effects(){
    if(p<0)continue;
    const u=(a.x-a.y-camX+camY)*24,v=(a.x+a.y-camX-camY)*12;
    g.save();g.translate(W/2+u,H/2+v);
-   if((a.material>=0||a.t===8&&a.crop===undefined)&&!s.hits[K(a.x,a.y)]&&!s.tiles[K(a.x,a.y)]){
+   if((a.material>=0||a.t===8&&a.crop===undefined)&&!s.hits[K(a.x,a.y)]&&!s.tiles[K(a.x,a.y)]&&resourceAt(a.x,a.y)!==a.material){
      g.save();g.globalAlpha=1-p*p;
      drawSeasonNode(a.x,a.y,a.material,wildLevel(a.x,a.y,a.material),0,true);
      g.restore();

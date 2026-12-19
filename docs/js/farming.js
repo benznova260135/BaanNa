@@ -78,12 +78,15 @@ function perform(x, y) {
     s.tiles[k]={kind:"soil"};s.energy--;return say("กำจัดต้นเหี่ยวแล้ว • พร้อมหว่าน");
   }
   let node = resourceAt(x, y);
+  if (tool === 4 && node >= 0 && transplantable(node)) return digUpTree(k, node);
+  if (tool === 4 && s.carried && node < 0 && !weed(x, y) && !p) return plantCarried(x, y);
   if (node >= 0) return gather(node, k);
   if (tool === 8) {
     if (!weed(x, y)) return say("ใช้เคียวที่โคนกอวัชพืช");
     if(!strikeNode(k,-1,"หญ้ารก"))return;
     s.food[1]++;
     s.cleared[k] = 1;
+    if (s.nodes) delete s.nodes[k];
     say("หญ้า +1 • ใช้จอบพรวนดิน");
     return;
   }

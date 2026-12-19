@@ -16,6 +16,11 @@ function shelter(i) {
   g.restore();
 }
 function weed(x, y) {
+  if (!s.nodes) return legacyWeed(x, y);
+  const k = K(x, y);
+  return s.nodes[k]?.t === -1 && owned(x, y) && !s.tiles[k] && !yards.has(k);
+}
+function legacyWeed(x, y) {
   let k = K(x, y);
   return (
     !s.cleared[k] &&

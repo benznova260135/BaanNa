@@ -87,7 +87,7 @@ function commitMove(){
  const {i,x,y}=planning;
  if(siteError(i,x,y)||s.money<moveCost(i)||s.job?.i===i)return;
  s.money-=moveCost(i);
- for(const cell of footprint(i,x,y)){s.cleared[K(...cell)]=1;delete s.hits[K(...cell)]}
+ for(const cell of footprint(i,x,y)){s.cleared[K(...cell)]=1;delete s.hits[K(...cell)];if(s.nodes?.[K(...cell)]?.t===-1)delete s.nodes[K(...cell)]}
  s.sites[i]=[x,y];s.movedPens[i]=true;indexPens();
  endMove();save();say("ย้าย"+positions[i][3]+" แล้ว • เหลือ ฿"+s.money);
 }
