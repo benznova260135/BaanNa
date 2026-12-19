@@ -1,4 +1,11 @@
-const build="banana-031-01", files=[
+const build="otop-031-02", files=[
+ "js/processing.js",
+ "js/market.js",
+ "js/irrigation.js",
+ "js/skills.js",
+ "js/items.js",
+ "js/wildgrow.js",
+ "js/computer.js",
  "assets/banana31.webp",
  "js/tabs.js",
  "assets/stump30.webp",

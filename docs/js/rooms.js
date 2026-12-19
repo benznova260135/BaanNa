@@ -57,7 +57,7 @@ function enter(i) {
   $("actions").hidden = i !== 5;
   $("info").textContent =
     i === 5
-      ? "แตะเตียงเพื่อนอน หรือตู้เพื่อเปลี่ยนชุด"
+      ? "แตะเตียงเพื่อนอน ตู้เพื่อเปลี่ยนชุด หรือคอมเพื่อบันทึกเกม"
       : "แตะพื้นเพื่อเดิน • เดินลงกลางประตูเพื่อออก";
   careUI();
   draw();
@@ -112,6 +112,7 @@ function indoorTap(e) {
       if(!furnitureHit(piece,u,v))continue;
       if(piece.kind==="bed")return rest();
       if(piece.kind==="wardrobe")return changeInside();
+      if(piece.kind==="desk")return computerMenu();
     }
   }
   if (x < 0 || x > roomWidth() || y < 0 || y > 512) return;

@@ -45,26 +45,38 @@ let tool = 8,
 function say(t) {
   $("msg").textContent = t;
 }
-function backup() {
-  let a = document.createElement("a");
-  a.href = URL.createObjectURL(
-    new Blob([JSON.stringify(s)], { type: "application/json" }),
-  );
-  a.download = "BaanNa-Day" + s.day + ".json";
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
-}
 // Set when another tab owns the save or a reload is about to replace it.
 let saveBlocked = false;
+// The game only writes to storage from the house computer (commitSave).
+// save() is kept at every call site and now only marks unsaved progress.
+let unsaved = !localStorage.baanNaPlay11,
+  savedDay = localStorage.baanNaPlay11 ? s.day : null;
 function save() {
   if (saveBlocked) return;
+  unsaved = true;
+  if (typeof showSaveState === "function") showSaveState();
+}
+function commitSave() {
+  if (saveBlocked) return false;
   try {
+    s.saveVer = 1;
+    s.savedAt = Date.now();
     localStorage.baanNaPlay11 = JSON.stringify(s);
-    say("บันทึกแล้ว • วันที่ " + s.day);
   } catch {
     say("บันทึกไม่ได้ กรุณาตรวจพื้นที่เบราว์เซอร์");
+    return false;
   }
+  unsaved = false;
+  savedDay = s.day;
+  if (typeof showSaveState === "function") showSaveState();
+  say("บันทึกแล้ว • วันที่ " + s.day);
+  return true;
 }
+addEventListener("beforeunload", (e) => {
+  if (!unsaved || saveBlocked) return;
+  e.preventDefault();
+  e.returnValue = "";
+});
 function owned(x, y) {
   return s.land[K(F(x), F(y))];
 }
@@ -74,7 +86,11 @@ function river(x, y) {
 function house(x, y) {
   return x >= 8 && x <= 11 && y >= 2 && y <= 5;
 }
+// The four starting banana clumps were fixed tiles. After migration they are banana nodes.
 function tree(x, y) {
+  return !s.nodes && legacyTree(x, y);
+}
+function legacyTree(x, y) {
   return ((x===4&&[3,11,13].includes(y))||(x===13&&y===6)) && !s.cleared[K(x,y)] && !s.tiles[K(x,y)] && !(s.recover[K(x,y)]>s.day);
 }
 function fixed(x, y) {
@@ -94,11 +110,14 @@ function sleepDay() {
   const wilted=advanceFields();
   s.day++;
   deferRegrowth();
+  if (typeof spawnWild === "function") spawnWild();
+  if (typeof irrigate === "function") irrigate();
+  const help = typeof morningMarket === "function" ? morningMarket() : "";
   if (room >= 0 && room !== 5) careUI();
   s.t = 0;
   const construction=builderMorning();
   save();
-  say(calendarText() + (wilted?" • เหี่ยว "+wilted+" แปลง ใช้เคียวถาง":"") + (rain() ? " • ฝนตก ไม่ต้องรดน้ำ" : " • เช้าวันใหม่")+construction);
+  say(calendarText() + (wilted?" • เหี่ยว "+wilted+" แปลง ใช้เคียวถาง":"") + (rain() ? " • ฝนตก ไม่ต้องรดน้ำ" : " • เช้าวันใหม่")+construction+help);
 }
 const dirs = [
   [1, 0],
@@ -111,6 +130,7 @@ function buy(x, y) {
   if (!dirs.some(([a, b]) => s.land[K(x + a, y + b)]))
     return say("เลือกแปลงที่ติดกับที่เดิม");
   s.land[K(x, y)] = 1;
+  if (typeof seedChunk === "function") seedChunk(x, y);
   save();
   say("เพิ่มพื้นที่ 16 × 16 ช่อง • รวม " + Object.keys(s.land).length * 256 + " ช่อง");
 }

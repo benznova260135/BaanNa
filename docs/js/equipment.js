@@ -40,7 +40,7 @@ function equipment(tab=0){
  const coat=shirt(s.shirtOff?null:s.outfit,s.shirtOff?"เสื้อ • ว่าง":jackets[s.outfit]+" · ถอด",()=>s.shirtOff?equipment(0):wear(null));
  const hand=slot(tool,tool?handName()+" · เก็บ":"มือ • ว่าง",()=>tool?hold(0):equipment(1));
  worn.append(coat,hand);
- ["เสื้อผ้า","อุปกรณ์","เมล็ด","ผลผลิต"].forEach((label,i)=>{
+ ["เสื้อผ้า","อุปกรณ์","เมล็ด","กระเป๋า"].forEach((label,i)=>{
    const b=control(label,()=>equipment(i));b.setAttribute("aria-pressed",String(i===tab));find("nav").append(b);
  });
  if(tab===0)jackets.forEach((name,i)=>{
@@ -50,9 +50,7 @@ function equipment(tab=0){
  if(tab===2)bag.seeds.forEach((n,i)=>{
    if(n&&!(tool===1&&seed===i))grid.append(slot(1,crops[i][0]+" ×"+n,()=>hold(1,i)));
  });
- if(tab===3)bag.goods.forEach((n,i)=>{
-   if(n)grid.append(control(crops[i][0]+" ×"+n,()=>showBag(true)));
- });
+ if(tab===3)unitGrid(grid,view);
  if(!grid.childElementCount)grid.textContent="ไม่มีของในช่องนี้";
  const foot=find(".packFoot");
  foot.append(control("คลัง / ตลาดสัตว์",()=>showBag(false)),control("ร้านเกษตร",()=>showBag(true)),control("กลับฟาร์ม",()=>panel.close()));
@@ -63,14 +61,14 @@ function frontTile(){
  const b=[1,facing>0?0:1,-facing,facing>0?-1:0,-1][dir];
  return [s.x+a,s.y+b];
 }
-function useHand(tile=frontTile()){
+function useHand(tile=frontTile(),charged=false){
  cancelStep();
  if(room>=0||panel.open||help.open||action)return;
  if(ride)return say("ลงจากจักรยานก่อนใช้ของ");
  if(heldPet())return petMenu(heldPet());
  if(!tool)return equipment();
  visiting=null;
- use(...tile);
+ if(charged)chargedUse(...tile);else use(...tile);
 }
 function toolTarget(tile,x,y){
  const px=x*W/innerWidth,py=y*H/innerHeight;
@@ -114,7 +112,7 @@ function touchGround(e,tile){
  press.timer=setTimeout(()=>{
    if(pressTile!==press)return;
    pressTile=null;
-   useHand(tile);
+   holdUse(tile,press.x,press.y);
  },370);
 }
 function cancelGround(){

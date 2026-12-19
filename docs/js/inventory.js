@@ -66,6 +66,13 @@ function slot(t, label, fn) {
 }
 function toolbar(){ if(typeof buildBar==="function")buildBar(); }
 function trade(i, n) {
+  if (n < 0) {
+    if (!bag.goods[i]) return;
+    const count = bag.goods[i], summary = gradeSummary("c" + i), earned = sellCrop(i);
+    save();
+    toolbar();
+    return showBag(true, "ขาย" + crops[i][0] + " ×" + count + " (" + summary + ") • +" + earned + " บาท");
+  }
   let [name, cost] = crops[i], price=marketPrice(i),
     total = n > 0 ? cost * n : price * n;
   if ((n > 0 && s.money < total) || (n < 0 && bag.goods[i] < -n)) return;
@@ -121,6 +128,17 @@ function showBag(shop, notice = "") {
       : "เลือกเมล็ดหรือเครื่องมือเพื่อถือในมือ");
   panel.append(note);
   choice("📅 "+calendarText()+" • ดูตลาด",farmCalendar);
+  if (shop) {
+    choice("🧺 ตลาดรับซื้อพื้นฐาน · ของป่าและวัสดุ", () => basicMarket());
+    const bunches = s.fruit?.banana || 0, each = Math.round(bananaPrice * eventMult("banana"));
+    choice("🍌 กล้วยหวี ×" + bunches + " • ขายทั้งหมด ฿" + each * bunches, () => {
+      if (!s.fruit.banana) return;
+      s.money += each * s.fruit.banana;
+      s.fruit.banana = 0;
+      save();
+      showBag(true, "ขายกล้วยแล้ว • ฿" + each + " ต่อหวี");
+    }).disabled = !bunches;
+  }
   crops.forEach(([name,cost,base,days,seasonId,repeat],i)=>{
     const price=marketPrice(i);
     let row = document.createElement("div");
@@ -135,7 +153,7 @@ function showBag(shop, notice = "") {
       " วัน</strong> · "+cropWindow(i)+(repeat?" • ซ้ำ "+repeat+" วัน":" • ครั้งเดียว")+"<br>ขาย ฿"+price+" / หน่วย • "+demandLabel(i)+"<br>เมล็ด " +
       count +
       " / ผลผลิต " +
-      q +
+      q + (q ? " (" + gradeSummary("c" + i) + ")" : "") +
       "</div>";
     function btn(title, fn, disabled) {
       let e = document.createElement("button");
@@ -147,7 +165,7 @@ function showBag(shop, notice = "") {
     if (shop) {
       for (let n of [1, 5])
         btn("+" + n + " ฿" + cost * n, () => trade(i, n), s.money < cost * n);
-      btn("ขาย ฿" + price * (q || 1), () => trade(i, -q), !q);
+      btn("ขาย ฿" + (q ? cropSaleTotal(i) : price), () => trade(i, -q), !q);
     } else
       btn(count ? "ถือเมล็ด" : "ไปซื้อ", () =>
         count ? equip(1, i) : showBag(true),

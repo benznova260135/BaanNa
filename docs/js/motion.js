@@ -170,7 +170,7 @@ function farmPointer(e,tap=false,hold=false){
   if(heldPet())return travel(...focusTile);
   const [x,y]=focusTile;
   if(tool && tool!==6 && !digging && !ride && !house(x,y) && !yards.has(K(x,y)) && s.tiles[K(x,y)]?.kind!=="pond")
-    return hold?useHand(focusTile):tap?tapOrUse(focusTile,e.clientX,e.clientY):touchGround(e,focusTile);
+    return hold?holdUse(focusTile,e.clientX,e.clientY):tap?tapOrUse(focusTile,e.clientX,e.clientY):touchGround(e,focusTile);
   cancelStep();use(...focusTile);
 };
 function use(x, y) {

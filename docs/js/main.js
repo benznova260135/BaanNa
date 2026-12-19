@@ -39,6 +39,8 @@ function draw() {
       if(p?.kind==="jar")list.push([u,v,()=>drawJar(x,y)]);
       if(p?.kind==="orchard")drawOrchard(p,x,y,u,v,list);
       if(p?.kind==="path")paving(n);
+      if(p?.kind==="pipe")drawPipe(x,y,p);
+      if(p?.kind==="sprinkler")list.push([u,v,()=>drawSprinkler(x,y,p)]);
       if (p?.kind === "soil") {
         tile("#754523", 22);
         tile("#ae7139", 19);
@@ -74,6 +76,7 @@ function draw() {
       let node = waiting?.material ?? resourceAt(x,y);
       if (node >= 0) list.push([u, v, () => drawWild(x,y,node)]);
       else if (waiting?.t===8 || weed(x, y)) list.push([u, v, () => drawWild(x,y,-1)]);
+      else if (s.forage?.[key] !== undefined) list.push([u, v, () => drawForage(x,y)]);
     }
   if(!planning)petsOutside(list);
   else s.pets.forEach((p,slot)=>{

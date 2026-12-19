@@ -16,6 +16,11 @@ function shelter(i) {
   g.restore();
 }
 function weed(x, y) {
+  if (!s.nodes) return legacyWeed(x, y);
+  const k = K(x, y);
+  return s.nodes[k]?.t === -1 && owned(x, y) && !s.tiles[k] && !yards.has(k);
+}
+function legacyWeed(x, y) {
   let k = K(x, y);
   return (
     !s.cleared[k] &&
@@ -309,6 +314,7 @@ function ground(x, y, n, p) {
       box(-8 + Math.round(Math.sin(last / 600 + y) * 4), 0, 8, 1, "#bbf1d2");
       if (y % 4 === 1) oval(3, 2, 4, 2, "#80b936");
     }
+    if (p?.bridge) drawBridge();
     if (x === 2 && !river(x, y)) {
       tile("#733e20", 25);
       for (let j = 0; j < 5; j++) {

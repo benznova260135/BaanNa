@@ -8,7 +8,7 @@ function furnishings(id){
     case 2:return [side("water",84,78,78,57),side("rack",194,74,116,84),side("hay",347,80,103,98)];
     case 3:return [side("kennel",84,96,127,136),side("mat",233,84,108,27),side("dish",365,57,59,22),side("plant",433,46,46,81)];
     case 4:return [side("books",84,63,87,143),side("tower",200,90,129,144),side("basket",372,77,79,41)];
-    case 5:return [item("bed",24,14,146,189,85),item("lamp",189,30,67,64,103),item("wardrobe",375,9,113,71,165),side("plant",365,65,65,105)];
+    case 5:return [item("bed",24,14,146,189,85),item("lamp",189,30,67,64,103),item("wardrobe",375,9,113,71,165),item("desk",266,9,100,58,104),side("plant",365,65,65,105)];
     case 6:return [side("grain",85,72,72,57),side("hay",187,76,101,94),side("bath",331,92,127,36)];
     default:return [];
   }
@@ -267,6 +267,21 @@ function makeFurniture(o){
       post(x,y,0,6,height,["#53260e","#e19a4b","#993d19","#491d0d"]);
       ball(...point(x,y,height),8,8,"#f7bb62","#62220b");
     }
+  }else if(kind==="desk"){
+    // Placeholder computer desk until final art arrives (see art/ART_TODO.md).
+    const top=58,mx=w/2-30;
+    for(const [x,y] of [[3,3],[w-9,3],[3,d-9],[w-9,d-9]])block(x,y,0,6,6,top-6);
+    block(0,0,top-6,w,d,6);
+    block(w/2-6,10,top,12,8,6,boards,"#2c2018aa");
+    block(mx,8,top+6,60,8,40,boards,"#1d1a1fe6");
+    plane(mx,16,top+46,"front",()=>{
+      box(3,3,54,30,"#1b3b40");
+      const screen=ctx.createLinearGradient(0,4,0,32);
+      screen.addColorStop(0,"#9fe6d5");screen.addColorStop(1,"#3d9c95");
+      ctx.fillStyle=screen;ctx.fillRect(5,5,50,26);
+      box(9,9,20,3,"#f1d2b5");box(9,15,32,2,"#e9f8f0aa");box(9,20,26,2,"#e9f8f0aa");
+    });
+    block(w/2-22,d-22,top,44,12,2,boards,"#efe3c8b0");
   }else if(kind==="wardrobe"){
     block(0,0,0,w,d,h-9);
     plane(0,d,h-9,"front",()=>cover([1399,560,105,166],w,h-10));

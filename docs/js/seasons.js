@@ -9,15 +9,20 @@ const nursery=[0,4,8,12];
 s.glass??={level:0,beds:[],climate:0,auto:true};
 for(const p of Object.values(s.tiles))if(p.kind==="plant")p.planted??=s.day;
 function harvestPlant(p){
- bag.goods[p.id]++;
- return crops[p.id][5]?{...p,again:true,age:0,wet:false}:null;
+ gainItem("c"+p.id,1,cropGrade(p));
+ if(!crops[p.id][5])return null;
+ const next={...p,again:true,age:0,wet:false,hand:false,...startCare()};
+ delete next.rd;
+ return next;
 }
 function advanceFields(){
  let wilted=0;
  for(const p of Object.values(s.tiles)){
    if(p.kind!=="plant"||p.wilted)continue;
+   nightCare(p,rain());
    if(p.wet||rain())p.age++;
-   p.wet=false;
+   markReady(p);
+   p.wet=p.hand=p.auto=false;
    if((seasonDay()===30&&!inSeason(p.id,s.day+1))||(p.id===3&&s.day+1-p.planted>=20)){
      p.wilted=true;wilted++;
    }
@@ -26,8 +31,10 @@ function advanceFields(){
  for(const p of h.beds){
    if(!p||p.wilted)continue;
    const warm=h.level>=2||crops[p.id][4]<0||h.climate===crops[p.id][4];
+   nightCare(p,false,h.level===3&&h.auto);
    if(warm&&(p.wet||(h.level===3&&h.auto)))p.age++;
-   p.wet=false;
+   markReady(p);
+   p.wet=p.hand=false;
    if(p.id===3&&s.day+1-p.planted>=20)p.wilted=true;
  }
  return wilted;
@@ -35,9 +42,10 @@ function advanceFields(){
 // Daily demand is stable across reloads. Scarce out-of-season produce earns a premium.
 function demand(i){return (s.day*7+i*3+Math.floor(s.day/3)+i*i)%5}
 function demandLabel(i){return ["ล้นตลาด","ซื้อน้อย","ปกติ","ขายดี","ต้องการสูง"][demand(i)]}
+// Sale price = base × season × daily demand × events (grade is applied when selling).
 function marketPrice(i){
  const seasonal=crops[i][4]<0?[1.08, .92,1][season()]:inSeason(i)?.95:1.25;
- return Math.round(crops[i][2]*seasonal*(.8+.1*demand(i)));
+ return Math.round(crops[i][2]*seasonal*(.8+.1*demand(i))*(typeof eventMult==="function"?eventMult("c"+i):1));
 }
 function farmDialog(title,note){
  keys={};queue=[];panel.replaceChildren();
@@ -55,6 +63,8 @@ function farmRow(label,actions=[]){
 function farmCalendar(){
  farmDialog(calendarText(),"วันที่ "+s.day+" • อีก "+(31-seasonDay())+" วันเข้าสู่ฤดู"+seasons[(season()+1)%3]+" • พืชผิดฤดูจะเหี่ยว ใช้เคียวถาง • แตงกวาอายุ 20 วัน");
  choice("ร้านเกษตร",()=>showBag(true));choice("โรงเรือน",()=>glassMenu());choice("สวนไม้",()=>orchardMenu());
+ const news=typeof activeEvents==="function"?activeEvents():[];
+ farmRow("📰 ข่าวตลาด • "+(news.length?news.map(e=>e.label+" ×"+e.mult).join(" • "):"ยังไม่มีอีเวนต์ ราคาตามฤดูและความต้องการรายวัน"));
  for(const i of crops.map((_,i)=>i).sort((a,b)=>demand(b)-demand(a))){
    const [name,,base,days,window,again]=crops[i];
    const late=window>=0&&inSeason(i)&&seasonDay()+days>30;
@@ -90,14 +100,17 @@ function glassMenu(msg=""){
      if(!p){
        const i=Number(select.value);
        if(!select.value||!bag.seeds[i])return glassMenu("เลือกเมล็ดก่อน");
-       h.seed=i;bag.seeds[i]--;h.beds[k]={kind:"plant",id:i,age:0,planted:s.day};
+       h.seed=i;bag.seeds[i]--;h.beds[k]={kind:"plant",id:i,age:0,planted:s.day,...startCare()};
        if(tool===1&&seed===i&&!bag.seeds[i])tool=s.hand=0;
        toolbar();
      }else if(p.wilted){
        if(tool!==8)return glassMenu("ถือเคียวก่อนถางต้นเหี่ยว");
        h.beds[k]=null;
-     }else if(ready)h.beds[k]=harvestPlant(p);
-     else if(!p.wet&&!(l===3&&h.auto))p.wet=true;
+     }else if(ready){
+       if(!roomFor("bag","c"+p.id,1,cropGrade(p)))return glassMenu(bagFullText);
+       h.beds[k]=harvestPlant(p);
+     }
+     else if(!p.wet&&!(l===3&&h.auto))p.wet=p.hand=true;
      else return;
      s.energy--;save();glassMenu();
    };

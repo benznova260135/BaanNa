@@ -262,12 +262,13 @@ function petShop(note = "") {
       },
     ),
   );
-  s.products.forEach((q, i) =>
-    line(["ไข่", "นม"][i] + " ×" + q, "ขายทั้งหมด ฿" + q * [30, 75][i], !q, () => {
-      s.money += q * [30, 75][i];
-      s.products[i] = 0;
-    }),
-  );
+  ["egg", "milk"].forEach((id, i) => {
+    const q = countItem("bag", id), total = grades.reduce((sum, g) => sum + unitPrice([30, 75][i] * eventMult(id), g) * countItem("bag", id, g), 0);
+    line(["ไข่", "นม"][i] + " ×" + q + (q ? " (" + gradeSummary(id) + ")" : ""), "ขายทั้งหมด ฿" + total, !q, () => {
+      s.money += total;
+      removeItem("bag", id, q);
+    });
+  });
   panel.append(note + " • ถางหญ้าด้วยเคียวเพื่อเก็บอาหารวัวและควาย");
   if (!panel.open) panel.showModal();
 }
@@ -384,8 +385,9 @@ function care(act) {
     if (a < 2) return careUI("รอให้โตเต็มวัยก่อน");
     if (p.fed !== d) return careUI("ต้องให้อาหารก่อน");
     if (p.got === d) return careUI("เก็บวันนี้แล้ว");
+    if (!roomFor("bag", i === 0 ? "egg" : "milk", 1, productGrade(p.love))) return careUI(bagFullText);
     p.got = d;
-    s.products[i === 0 ? 0 : 1]++;
+    gainItem(i === 0 ? "egg" : "milk", 1, productGrade(p.love));
     text = "เก็บ" + (i ? "นม" : "ไข่") + " 1 หน่วย • ขายได้ที่ตลาด";
   }
   p.love = Math.min(p.love, 100);

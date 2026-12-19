@@ -44,7 +44,8 @@
         <span id="care"></span
         ><span id="actions"
           ><button onclick="rest()">🌙 นอน</button>
-          <button onclick="changeInside()">👕 ตู้เสื้อผ้า</button></span
+          <button onclick="changeInside()">👕 ตู้เสื้อผ้า</button>
+          <button onclick="computerMenu()">💻 คอม</button></span
         ><span id="info"></span>
       </section>
     </div>
@@ -63,6 +64,7 @@
     <aside id="speech" role="status" hidden><canvas width="160" height="160" id="expression"></canvas><div><b>ชาวนา</b><div id="speechText"></div></div></aside>
     <footer id="bar"></footer>
     <dialog id="panel"></dialog>
+    <input hidden type="file" id="restore" accept=".json" onchange="restoreSave(this)" />
     <dialog id="help">
       ถางหญ้าด้วยเคียว ตัดไม้ด้วยขวาน ทุบหินด้วยค้อน • กอใหญ่ใช้ 2–3 ครั้ง<br />
       เปิดสวมใส่ → ที่ปูทาง → แตะสองครั้งบนพื้นว่าง ใช้ซ้ำเพื่อรื้อ<br />
@@ -77,26 +79,16 @@
       หรือแตะพื้น ใช้ของในระยะ 4 ช่อง<br />1. ถือเคียวถางวัชพืช
       แล้วใช้จอบพรวนดิน<br />2. ซื้อเมล็ดจากร้านค้า เปิดกระเป๋าเลือกถือเมล็ดแล้วกดใช้ตรงแปลง<br />3.
       ถือบัวรดน้ำแล้วกดใช้ตรงต้นกล้า นอนข้ามวัน ฝนช่วยรดน้ำ<br />4. ถือตะกร้าเก็บผลผลิต
-      นำไปขายที่ร้านค้า<br />พลั่วใช้ขุดและถมร่องน้ำ เปิดกระเป๋าเลือกที่ดินเพื่อขยายพื้นที่<br /><button
-        onclick="document.getElementById('restore').click()"
-      >
-        นำเข้าเซฟ JSON</button
-      ><input
-        hidden
-        type="file"
-        id="restore"
-        accept=".json"
-        onchange="restoreSave(this)"
-      /><button onclick="backup()">สำรองเซฟ JSON</button
-      ><button id="undoImport" hidden onclick="restorePrevious()">↩ กลับไปเซฟก่อนนำเข้า</button>
+      นำไปขายที่ร้านค้า<br />พลั่วใช้ขุดและถมร่องน้ำ และขุดล้อมย้ายต้นไม้ กอไผ่ กอกล้วย (ใช้พลังงาน 12, 8, 10) • ต้นไม้ ไผ่ กล้วย กิ่งไม้ และหญ้าขึ้นเองบนที่ว่างทุกเช้า เปิดกระเป๋าเลือกที่ดินเพื่อขยายพื้นที่<br />เครื่องมือแต่ละชิ้นมีทักษะ 5 ระดับ ดูในเมนู → ทักษะเครื่องมือ • ระดับ 2 ขึ้นไป กดค้าง 1 วินาทีหรือกด E ค้างเพื่อชาร์จ<br />เกรดผลผลิต C B A S มาจากการรดน้ำด้วยมือ ไม่ปล่อยให้แห้ง และเก็บตรงวัน เกรดสูงขายได้แพงขึ้น<br />ระบบน้ำ (เมนู → ระบบน้ำ): ขุดคลองจากแม่น้ำ แปลงติดคลองได้น้ำเองทุกเช้า ต่อท่อไม้ไผ่ได้ 16 ช่อง วางสปริงเกลอร์ติดท่อ ถือที่ปูทางแตะคลองเพื่อสร้างสะพาน<br />ของป่า 6 จุดขึ้นใหม่ทุกเช้า เดินทับหรือใช้ตะกร้าเก็บ ขายที่ร้านค้า → ตลาดรับซื้อพื้นฐาน ซึ่งรับซื้อวัสดุทุกวันด้วย • ถ้าไม่มีเงิน เมล็ด หรือของขาย ผู้ใหญ่บ้านจะให้เมล็ดผักบุ้งฤดูละครั้ง<br />แปรรูป (เมนู → แปรรูปและเครื่องมือ): ซื้อเป้ ถาดตาก เตาฟืน โอ่งหมัก ครก โรงสี ตู้บรรจุ ถังหมักปุ๋ย ทำสินค้าอย่างกล้วยตาก แล้วลงทะเบียนตราที่คอมเพื่อบรรจุเป็น OTOP<br />บันทึก ส่งออก และนำเข้าเซฟ ใช้คอมในบ้าน • ลบเซฟอยู่ในเมนูฟาร์ม
       <div id="buy"></div>
       <p>
-        เวลาเดินเฉพาะตอนเล่น วันละ 18 นาที บันทึกอัตโนมัติเมื่อนอนและเมื่อซ่อนหน้าเกม
+        เวลาเดินเฉพาะตอนเล่น วันละ 18 นาที เกมไม่บันทึกอัตโนมัติ ต้องบันทึกที่คอมในบ้านก่อนปิดเกม
         ข้อมูลอยู่ในเบราว์เซอร์เครื่องนี้
       </p>
       <button onclick="help.close()">กลับเข้าฟาร์ม</button>
     </dialog>
     <script src="js/state.js"></script>
+    <script src="js/items.js"></script>
     <script src="js/resources.js"></script>
     <script src="js/craft.js"></script>
     <script src="js/inventory.js"></script>
@@ -126,12 +118,18 @@
     <script src="js/extensions.js"></script>
     <script src="js/builder.js"></script>
     <script src="js/wild.js"></script>
+    <script src="js/wildgrow.js"></script>
+    <script src="js/skills.js"></script>
+    <script src="js/irrigation.js"></script>
+    <script src="js/market.js"></script>
+    <script src="js/processing.js"></script>
     <script src="js/barn.js"></script>
     <script src="js/furniture.js"></script>
     <script src="js/pig.js"></script>
     <script src="js/canopy.js"></script>
     <script src="js/main.js"></script>
     <script src="js/restore.js"></script>
+    <script src="js/computer.js"></script>
     <script src="js/tabs.js"></script>
   </body>
 </html>
