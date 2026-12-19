@@ -7,14 +7,18 @@ const fs=require('fs');
 const days=+(process.argv[2]||120), out=process.argv[3];
 // BAANNA_SKILLS=max starts every tool skill at level 5 to measure the top of the curve.
 const maxSkills=process.env.BAANNA_SKILLS==='max';
+// BAANNA_PROCESS=1 buys stations, processes what it can and picks crops by their processed value.
+const useProcessing=process.env.BAANNA_PROCESS==='1';
 (async()=>{
  const b=await chromium.launch();
  const p=await (await b.newContext({viewport:{width:900,height:600}})).newPage();
  const errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('dialog',d=>d.accept());
  await p.goto(process.env.BAANNA_URL||'http://127.0.0.1:8000/');
  await p.evaluate(()=>{localStorage.clear();});await p.reload();await p.waitForTimeout(1500);
- const result=await p.evaluate(async([days,maxSkills])=>{
+ const result=await p.evaluate(async([days,maxSkills,useProcessing])=>{
   if(maxSkills&&typeof skillTools!=='undefined')for(const t of skillTools)s.skills[t]=300;
+  // The bot does not gather, so in processing mode it starts with the wood, stone and bamboo stations need.
+  if(useProcessing)for(const i of [0,2,5])s.materials[i]=20;
   const quiet=()=>{if(panel.open)panel.close();if(room>=0)leave();};
   // Plot candidates: free owned tiles near the house, nearest first.
   const plan=[];
@@ -26,11 +30,25 @@ const maxSkills=process.env.BAANNA_SKILLS==='max';
   }
   plan.sort((a,b)=>Math.hypot(a[0]-9,a[1]-10)-Math.hypot(b[0]-9,b[1]-10));
   const act=(x,y,t)=>{s.x=x;s.y=y+1;if(!walkable(s.x,s.y)){s.x=x+1;s.y=y}tool=t;walking=0;sip=null;const e=s.energy;perform(x,y);return e-s.energy;};
-  const profit=i=>{const [,cost,,first,,again]=crops[i];const price=marketPrice(i);return again?(price*Math.max(1,Math.floor((30-first)/again)+1)-cost)/30:(price-cost)/first;};
+  const processed=i=>{if(!useProcessing)return 0;const r=processRecipes.find(r=>r.inputs.length===1&&r.inputs[0][0]==='c'+i&&s.stations[r.at]);return r?productPrice(r.out)*r.n/r.inputs[0][1]:0;};
+  const profit=i=>{const [,cost,,first,,again]=crops[i];const price=Math.max(marketPrice(i),processed(i));return again?(price*Math.max(1,Math.floor((30-first)/again)+1)-cost)/30:(price-cost)/first;};
   const energyMax=()=>[0,100,120,150][s.buildLv?.[5]||1]||100;
   const daily=[];let plots=0;
   for(let d=0;d<days;d++){
    const start={money:s.money,energy:s.energy};let spent=0,harvested=0,sold=0;
+   let made=0;
+   if(useProcessing){
+    if(!s.brand&&s.money>5000){s.money-=brandFee;s.brand='บอต';}
+    for(const type of ['tray','crock','mill','mortar','pack'])if(!s.stations[type]&&s.money>stationTypes[type].cost.money+3000&&canBuild(stationTypes[type].cost)){build(stationTypes[type].cost);s.stations[type]={lv:1,jobs:[]};}
+    for(const [type,st] of Object.entries(s.stations)){
+     for(let i=st.jobs.length-1;i>=0;i--)if(st.jobs[i].done<=s.day)collectJob(type,i);
+     for(const r of processRecipes.filter(r=>r.at===type))while(hasInputs(r)&&(r.days?st.jobs.length<stationSlots[st.lv]:s.energy>=20)){const before=st.jobs.length+countItem('bag','p'+r.out);startRecipe(type,r);if(st.jobs.length+countItem('bag','p'+r.out)===before)break;}
+    }
+    if(s.stations.pack&&s.brand){for(let k=0;k<12;k++){stationMenu('pack');const b=[...panel.querySelectorAll('button')].find(b=>b.textContent.startsWith('บรรจุ')&&!b.disabled);if(!b)break;b.click();}}
+    quiet();
+    // Sell plain goods only when they cannot be packed (grade C); keep B+ for the cabinet.
+    for(const pre of ['p','o'])processedGoods.forEach((_,i)=>{const id=pre+i,keep=pre==='p'&&s.stations.pack&&s.brand;const n=keep?countItem('bag',id,'C'):countItem('bag',id);if(!n)return;const v=keep?goodsPrice(id,'C')*n:grades.reduce((a,g)=>a+goodsPrice(id,g)*countItem('bag',id,g),0);removeItem('bag',id,n);s.money+=v;sold+=v;made+=v;});
+   }
    // Sell everything.
    // Same arithmetic as trade() without rebuilding the shop panel.
    crops.forEach((_,i)=>{const n=bag.goods[i];if(n>0){if(typeof sellCrop==='function'){sold+=sellCrop(i);return;}const v=marketPrice(i)*n;s.money+=v;bag.goods[i]=0;sold+=v;}});
@@ -61,11 +79,11 @@ const maxSkills=process.env.BAANNA_SKILLS==='max';
    }
    let nodes=[0,0,0,0,0,0,0],weeds=0;
    for(let x=0;x<16;x++)for(let y=0;y<16;y++){const r=resourceAt(x,y);if(r>=0)nodes[r]++;else if(weed(x,y))weeds++;}
-   daily.push({day:s.day,money:s.money,income:sold,harvested,energyUsed:start.energy-s.energy,plots,nodes,weeds});
+   daily.push({day:s.day,money:s.money,income:sold,processed:made,harvested,energyUsed:start.energy-s.energy,plots,nodes,weeds});
    quiet();sleepDay();
   }
   return daily;
- },[days,maxSkills]);
+ },[days,maxSkills,useProcessing]);
  const bySeason=[];
  for(let i=0;i<result.length;i+=30){const part=result.slice(i,i+30);
   bySeason.push({days:part[0].day+'-'+part[part.length-1].day,avgIncome:Math.round(part.reduce((a,b)=>a+b.income,0)/part.length),

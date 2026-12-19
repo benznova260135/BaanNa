@@ -16,7 +16,7 @@ const processRecipes = [
   { out: 1, n: 3, at: "stove", days: 2, value: 1.7, inputs: [["banana", 4], ["m4", 1]] },
   { out: 2, n: 4, at: "tray", days: 2, value: 1.4, inputs: [["c1", 5]] },
   { out: 3, n: 3, at: "crock", days: 4, value: 1.2, inputs: [["c21", 4]] },
-  { out: 4, n: 2, at: "mortar", days: 0, value: 1.6, inputs: [["c1", 2], ["c27", 2], ["c30", 1], ["c33", 1]] },
+  { out: 4, n: 2, at: "mortar", days: 0, value: 1.4, inputs: [["c1", 2], ["c27", 2], ["c30", 1], ["c33", 1]] },
   { out: 5, n: 1, at: "mill", days: 1, value: 1.3, inputs: [["c4", 2]] },
   { out: 6, n: 1, at: "mill", days: 1, value: 1.3, inputs: [["c13", 2]] },
   { out: 7, n: 3, at: "crock", days: 5, value: 1.5, inputs: [["egg", 3]] },
@@ -74,6 +74,7 @@ function blendGrade(taken, lv) {
   const avg = taken.reduce((sum, g) => sum + gradeScore[g], 0) / taken.length;
   return gradeOf(avg + 8 * (lv - 1));
 }
+const instantLeft = (st) => stationSlots[st.lv] - (st.usedDay === s.day ? st.used || 0 : 0);
 const hasInputs = (r) => r.inputs.every(([id, n]) => countItem("bag", id) >= n);
 function canBuild(c) {
   return s.money >= c.money && c.mats.every(([i, n]) => haveMat(i) >= n);
@@ -93,9 +94,13 @@ function startRecipe(type, r) {
   if (st.jobs.length >= stationSlots[st.lv]) return stationMenu(type, "ช่องเต็ม • รอให้เสร็จหรือเก็บก่อน");
   if (!hasInputs(r)) return stationMenu(type, "วัตถุดิบไม่พอ");
   if (!r.days && s.energy < 5) return stationMenu(type, "ตำน้ำพริกใช้พลังงาน 5");
+  // Instant recipes still count against the station's slots, once per slot per day.
+  if (!r.days && instantLeft(st) <= 0) return stationMenu(type, "วันนี้ใช้ครบ " + stationSlots[st.lv] + " ครั้งแล้ว • พรุ่งนี้ใช้ได้อีก");
   const taken = r.inputs.flatMap(([id, n]) => takeBest(id, n));
   const job = { r: processRecipes.indexOf(r), done: s.day + r.days, g: blendGrade(taken, st.lv) };
   if (!r.days) {
+    st.usedDay = s.day;
+    st.used = (st.used || 0) + 1;
     s.energy -= 5;
     gainItem("p" + r.out, r.n, job.g);
     save();
@@ -136,8 +141,8 @@ function stationMenu(type, msg = "") {
   });
   else for (const r of processRecipes.filter((r) => r.at === type)) {
     const need = r.inputs.map(([id, n]) => itemInfo(id).name + " " + countItem("bag", id) + "/" + n).join(", ");
-    choice((r.days ? "" : "⚡5 ") + processedGoods[r.out].name + " ×" + r.n + " (" + need + ")" + (r.days ? " • " + r.days + " วัน" : ""), () => startRecipe(type, r))
-      .disabled = !hasInputs(r) || st.jobs.length >= stationSlots[st.lv];
+    choice((r.days ? "" : "⚡5 ") + processedGoods[r.out].name + " ×" + r.n + " (" + need + ")" + (r.days ? " • " + r.days + " วัน" : " • วันนี้เหลือ " + instantLeft(st) + " ครั้ง"), () => startRecipe(type, r))
+      .disabled = !hasInputs(r) || (r.days ? st.jobs.length >= stationSlots[st.lv] : instantLeft(st) <= 0);
   }
   if (st.lv < 3) {
     const c = upgradeCost(type, st.lv);
