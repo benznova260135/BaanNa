@@ -112,11 +112,12 @@ function sleepDay() {
   deferRegrowth();
   if (typeof spawnWild === "function") spawnWild();
   if (typeof irrigate === "function") irrigate();
+  const help = typeof morningMarket === "function" ? morningMarket() : "";
   if (room >= 0 && room !== 5) careUI();
   s.t = 0;
   const construction=builderMorning();
   save();
-  say(calendarText() + (wilted?" • เหี่ยว "+wilted+" แปลง ใช้เคียวถาง":"") + (rain() ? " • ฝนตก ไม่ต้องรดน้ำ" : " • เช้าวันใหม่")+construction);
+  say(calendarText() + (wilted?" • เหี่ยว "+wilted+" แปลง ใช้เคียวถาง":"") + (rain() ? " • ฝนตก ไม่ต้องรดน้ำ" : " • เช้าวันใหม่")+construction+help);
 }
 const dirs = [
   [1, 0],

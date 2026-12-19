@@ -263,7 +263,7 @@ function petShop(note = "") {
     ),
   );
   ["egg", "milk"].forEach((id, i) => {
-    const q = countItem("bag", id), total = grades.reduce((sum, g) => sum + unitPrice([30, 75][i], g) * countItem("bag", id, g), 0);
+    const q = countItem("bag", id), total = grades.reduce((sum, g) => sum + unitPrice([30, 75][i] * eventMult(id), g) * countItem("bag", id, g), 0);
     line(["ไข่", "นม"][i] + " ×" + q + (q ? " (" + gradeSummary(id) + ")" : ""), "ขายทั้งหมด ฿" + total, !q, () => {
       s.money += total;
       removeItem("bag", id, q);

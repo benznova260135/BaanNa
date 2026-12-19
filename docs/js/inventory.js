@@ -129,13 +129,14 @@ function showBag(shop, notice = "") {
   panel.append(note);
   choice("📅 "+calendarText()+" • ดูตลาด",farmCalendar);
   if (shop) {
-    const bunches = s.fruit?.banana || 0;
-    choice("🍌 กล้วยหวี ×" + bunches + " • ขายทั้งหมด ฿" + bananaPrice * bunches, () => {
+    choice("🧺 ตลาดรับซื้อพื้นฐาน · ของป่าและวัสดุ", () => basicMarket());
+    const bunches = s.fruit?.banana || 0, each = Math.round(bananaPrice * eventMult("banana"));
+    choice("🍌 กล้วยหวี ×" + bunches + " • ขายทั้งหมด ฿" + each * bunches, () => {
       if (!s.fruit.banana) return;
-      s.money += bananaPrice * s.fruit.banana;
+      s.money += each * s.fruit.banana;
       s.fruit.banana = 0;
       save();
-      showBag(true, "ขายกล้วยแล้ว • ฿" + bananaPrice + " ต่อหวี");
+      showBag(true, "ขายกล้วยแล้ว • ฿" + each + " ต่อหวี");
     }).disabled = !bunches;
   }
   crops.forEach(([name,cost,base,days,seasonId,repeat],i)=>{

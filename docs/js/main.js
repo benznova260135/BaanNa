@@ -76,6 +76,7 @@ function draw() {
       let node = waiting?.material ?? resourceAt(x,y);
       if (node >= 0) list.push([u, v, () => drawWild(x,y,node)]);
       else if (waiting?.t===8 || weed(x, y)) list.push([u, v, () => drawWild(x,y,-1)]);
+      else if (s.forage?.[key] !== undefined) list.push([u, v, () => drawForage(x,y)]);
     }
   if(!planning)petsOutside(list);
   else s.pets.forEach((p,slot)=>{

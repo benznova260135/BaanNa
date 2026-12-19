@@ -1,4 +1,5 @@
-const build="water-031-01", files=[
+const build="market-031-01", files=[
+ "js/market.js",
  "js/irrigation.js",
  "js/skills.js",
  "js/items.js",

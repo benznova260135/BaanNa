@@ -42,9 +42,10 @@ function advanceFields(){
 // Daily demand is stable across reloads. Scarce out-of-season produce earns a premium.
 function demand(i){return (s.day*7+i*3+Math.floor(s.day/3)+i*i)%5}
 function demandLabel(i){return ["ล้นตลาด","ซื้อน้อย","ปกติ","ขายดี","ต้องการสูง"][demand(i)]}
+// Sale price = base × season × daily demand × events (grade is applied when selling).
 function marketPrice(i){
  const seasonal=crops[i][4]<0?[1.08, .92,1][season()]:inSeason(i)?.95:1.25;
- return Math.round(crops[i][2]*seasonal*(.8+.1*demand(i)));
+ return Math.round(crops[i][2]*seasonal*(.8+.1*demand(i))*(typeof eventMult==="function"?eventMult("c"+i):1));
 }
 function farmDialog(title,note){
  keys={};queue=[];panel.replaceChildren();
@@ -62,6 +63,8 @@ function farmRow(label,actions=[]){
 function farmCalendar(){
  farmDialog(calendarText(),"วันที่ "+s.day+" • อีก "+(31-seasonDay())+" วันเข้าสู่ฤดู"+seasons[(season()+1)%3]+" • พืชผิดฤดูจะเหี่ยว ใช้เคียวถาง • แตงกวาอายุ 20 วัน");
  choice("ร้านเกษตร",()=>showBag(true));choice("โรงเรือน",()=>glassMenu());choice("สวนไม้",()=>orchardMenu());
+ const news=typeof activeEvents==="function"?activeEvents():[];
+ farmRow("📰 ข่าวตลาด • "+(news.length?news.map(e=>e.label+" ×"+e.mult).join(" • "):"ยังไม่มีอีเวนต์ ราคาตามฤดูและความต้องการรายวัน"));
  for(const i of crops.map((_,i)=>i).sort((a,b)=>demand(b)-demand(a))){
    const [name,,base,days,window,again]=crops[i];
    const late=window>=0&&inSeason(i)&&seasonDay()+days>30;

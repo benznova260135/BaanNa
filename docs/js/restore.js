@@ -56,6 +56,9 @@ async function restoreSave(input) {
       (data.carried && (![0, 5, 6].includes(data.carried.t) || !Number.isSafeInteger(data.carried.b))) ||
       (data.fruit && !(Number.isSafeInteger(data.fruit.banana) && data.fruit.banana >= 0)) ||
       (data.skills && (typeof data.skills !== "object" || !Object.entries(data.skills).every(([t, xp]) => skillTools.includes(+t) && Number.isSafeInteger(xp) && xp >= 0))) ||
+      (data.forage && (typeof data.forage !== "object" || !Object.values(data.forage).every((t) => [0, 1, 2, 3, 4].includes(t)))) ||
+      (data.events && (!Array.isArray(data.events) || !data.events.every((e) => e && typeof e.scope === "string" && Number.isFinite(e.mult) && e.mult > 0 &&
+        Number.isSafeInteger(e.start) && Number.isSafeInteger(e.end) && typeof e.label === "string"))) ||
       (data.kits && !(Number.isSafeInteger(data.kits.sprinkler) && data.kits.sprinkler >= 0)) ||
       (data.hitDay && (typeof data.hitDay !== "object" || !Object.values(data.hitDay).every(Number.isSafeInteger)))
     )

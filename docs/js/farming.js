@@ -49,6 +49,7 @@ function walk(x, y) {
     tone(124, 0.09, "triangle");
     s.x = x;
     s.y = y;
+    if (typeof pickForage === "function") pickForage();
     return true;
   }
   return false;
@@ -77,6 +78,7 @@ function perform(x, y) {
     if(tool!==8)return say("ต้นเหี่ยว • ใช้เคียวกำจัด");
     s.tiles[k]={kind:"soil"};s.energy--;return say("กำจัดต้นเหี่ยวแล้ว • พร้อมหว่าน");
   }
+  if (tool === 3 && s.forage?.[k] !== undefined) return pickForage(x, y);
   let node = resourceAt(x, y);
   if (tool === 4 && node >= 0 && transplantable(node)) return digUpTree(k, node);
   if (tool === 4 && s.carried && node < 0 && !weed(x, y) && !p) return plantCarried(x, y);

@@ -13,11 +13,12 @@ function itemInfo(id) {
   if (id === "egg") return { name: "ไข่", icon: "🥚", stack: 30, kind: "ผลผลิตสัตว์" };
   if (id === "milk") return { name: "นม", icon: "🥛", stack: 30, kind: "ผลผลิตสัตว์" };
   if (id === "banana") return { name: "กล้วยหวี", icon: "🍌", stack: 50, kind: "ผลไม้" };
+  if (/^f[0-3]$/.test(id)) return { name: ["ผักป่า", "เห็ดป่า", "ใบตอง", "มะขามป่า"][+id[1]], icon: ["🌿", "🍄", "🍃", "🟤"][+id[1]], stack: 50, kind: "ของป่า" };
   return null;
 }
 function validItemId(id) {
   return typeof id === "string" && (/^c\d+$/.test(id) ? +id.slice(1) < crops.length :
-    /^m\d+$/.test(id) ? +id.slice(1) < materialNames.length : ["egg", "milk", "banana"].includes(id));
+    /^m\d+$/.test(id) ? +id.slice(1) < materialNames.length : /^f[0-3]$/.test(id) || ["egg", "milk", "banana"].includes(id));
 }
 
 const slotsOf = (where) => s.inv[where];
