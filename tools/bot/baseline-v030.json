@@ -1,0 +1,2080 @@
+{
+ "days": 120,
+ "errors": [],
+ "bySeason": [
+  {
+   "days": "1-30",
+   "avgIncome": 501,
+   "avgEnergy": 36,
+   "endMoney": 3293,
+   "plots": 60,
+   "harvested": 76
+  },
+  {
+   "days": "31-60",
+   "avgIncome": 1253,
+   "avgEnergy": 46,
+   "endMoney": 29787,
+   "plots": 60,
+   "harvested": 247
+  },
+  {
+   "days": "61-90",
+   "avgIncome": 1048,
+   "avgEnergy": 54,
+   "endMoney": 53123,
+   "plots": 60,
+   "harvested": 330
+  },
+  {
+   "days": "91-120",
+   "avgIncome": 1502,
+   "avgEnergy": 60,
+   "endMoney": 76872,
+   "plots": 60,
+   "harvested": 174
+  }
+ ],
+ "daily": [
+  {
+   "day": 1,
+   "money": 1500,
+   "income": 0,
+   "harvested": 0,
+   "energyUsed": 9,
+   "plots": 6,
+   "nodes": [
+    11,
+    4,
+    3,
+    3,
+    3,
+    2
+   ],
+   "weeds": 46
+  },
+  {
+   "day": 2,
+   "money": 780,
+   "income": 0,
+   "harvested": 0,
+   "energyUsed": 26,
+   "plots": 12,
+   "nodes": [
+    10,
+    4,
+    3,
+    3,
+    3,
+    2
+   ],
+   "weeds": 44
+  },
+  {
+   "day": 3,
+   "money": 60,
+   "income": 0,
+   "harvested": 0,
+   "energyUsed": 27,
+   "plots": 18,
+   "nodes": [
+    10,
+    4,
+    3,
+    3,
+    3,
+    1
+   ],
+   "weeds": 44
+  },
+  {
+   "day": 4,
+   "money": 0,
+   "income": 0,
+   "harvested": 0,
+   "energyUsed": 24,
+   "plots": 24,
+   "nodes": [
+    9,
+    4,
+    3,
+    3,
+    3,
+    1
+   ],
+   "weeds": 44
+  },
+  {
+   "day": 5,
+   "money": 0,
+   "income": 0,
+   "harvested": 0,
+   "energyUsed": 27,
+   "plots": 30,
+   "nodes": [
+    9,
+    4,
+    3,
+    3,
+    2,
+    1
+   ],
+   "weeds": 41
+  },
+  {
+   "day": 6,
+   "money": 0,
+   "income": 0,
+   "harvested": 0,
+   "energyUsed": 25,
+   "plots": 36,
+   "nodes": [
+    9,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 40
+  },
+  {
+   "day": 7,
+   "money": 0,
+   "income": 0,
+   "harvested": 0,
+   "energyUsed": 12,
+   "plots": 42,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 38
+  },
+  {
+   "day": 8,
+   "money": 0,
+   "income": 0,
+   "harvested": 1,
+   "energyUsed": 21,
+   "plots": 48,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 37
+  },
+  {
+   "day": 9,
+   "money": 3,
+   "income": 58,
+   "harvested": 0,
+   "energyUsed": 39,
+   "plots": 54,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 34
+  },
+  {
+   "day": 10,
+   "money": 3,
+   "income": 0,
+   "harvested": 0,
+   "energyUsed": 29,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 11,
+   "money": 3,
+   "income": 0,
+   "harvested": 6,
+   "energyUsed": 20,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 12,
+   "money": 3,
+   "income": 180,
+   "harvested": 0,
+   "energyUsed": 20,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 13,
+   "money": 3,
+   "income": 0,
+   "harvested": 0,
+   "energyUsed": 17,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 14,
+   "money": 3,
+   "income": 0,
+   "harvested": 7,
+   "energyUsed": 7,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 15,
+   "money": 8,
+   "income": 2070,
+   "harvested": 6,
+   "energyUsed": 40,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 16,
+   "money": 2,
+   "income": 2394,
+   "harvested": 2,
+   "energyUsed": 59,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 17,
+   "money": 2,
+   "income": 235,
+   "harvested": 0,
+   "energyUsed": 43,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 18,
+   "money": 2,
+   "income": 0,
+   "harvested": 0,
+   "energyUsed": 40,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 19,
+   "money": 2,
+   "income": 0,
+   "harvested": 0,
+   "energyUsed": 40,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 20,
+   "money": 2,
+   "income": 0,
+   "harvested": 0,
+   "energyUsed": 40,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 21,
+   "money": 2,
+   "income": 0,
+   "harvested": 0,
+   "energyUsed": 0,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 22,
+   "money": 2,
+   "income": 0,
+   "harvested": 2,
+   "energyUsed": 40,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 23,
+   "money": 6,
+   "income": 344,
+   "harvested": 0,
+   "energyUsed": 46,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 24,
+   "money": 6,
+   "income": 0,
+   "harvested": 2,
+   "energyUsed": 42,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 25,
+   "money": 0,
+   "income": 569,
+   "harvested": 1,
+   "energyUsed": 62,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 26,
+   "money": 4,
+   "income": 319,
+   "harvested": 0,
+   "energyUsed": 56,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 27,
+   "money": 4,
+   "income": 0,
+   "harvested": 2,
+   "energyUsed": 53,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 28,
+   "money": 0,
+   "income": 371,
+   "harvested": 26,
+   "energyUsed": 30,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 29,
+   "money": 4872,
+   "income": 8112,
+   "harvested": 2,
+   "energyUsed": 89,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 30,
+   "money": 3293,
+   "income": 371,
+   "harvested": 19,
+   "energyUsed": 86,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 31,
+   "money": 9551,
+   "income": 7258,
+   "harvested": 1,
+   "energyUsed": 100,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 32,
+   "money": 7891,
+   "income": 40,
+   "harvested": 0,
+   "energyUsed": 34,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 33,
+   "money": 7891,
+   "income": 0,
+   "harvested": 6,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 34,
+   "money": 8023,
+   "income": 132,
+   "harvested": 0,
+   "energyUsed": 0,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 35,
+   "money": 8023,
+   "income": 0,
+   "harvested": 0,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 36,
+   "money": 8023,
+   "income": 0,
+   "harvested": 6,
+   "energyUsed": 6,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 37,
+   "money": 8125,
+   "income": 102,
+   "harvested": 0,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 38,
+   "money": 8125,
+   "income": 0,
+   "harvested": 6,
+   "energyUsed": 6,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 39,
+   "money": 7127,
+   "income": 102,
+   "harvested": 20,
+   "energyUsed": 100,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 40,
+   "money": 9187,
+   "income": 3760,
+   "harvested": 40,
+   "energyUsed": 74,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 41,
+   "money": 13935,
+   "income": 4748,
+   "harvested": 0,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 42,
+   "money": 13935,
+   "income": 0,
+   "harvested": 6,
+   "energyUsed": 6,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 43,
+   "money": 14025,
+   "income": 90,
+   "harvested": 0,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 44,
+   "money": 14025,
+   "income": 0,
+   "harvested": 6,
+   "energyUsed": 6,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 45,
+   "money": 14115,
+   "income": 90,
+   "harvested": 0,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 46,
+   "money": 14115,
+   "income": 0,
+   "harvested": 6,
+   "energyUsed": 6,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 47,
+   "money": 14247,
+   "income": 132,
+   "harvested": 0,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 48,
+   "money": 12247,
+   "income": 0,
+   "harvested": 60,
+   "energyUsed": 100,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 49,
+   "money": 22649,
+   "income": 11102,
+   "harvested": 0,
+   "energyUsed": 74,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 50,
+   "money": 22649,
+   "income": 0,
+   "harvested": 6,
+   "energyUsed": 6,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 51,
+   "money": 22781,
+   "income": 132,
+   "harvested": 0,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 52,
+   "money": 22781,
+   "income": 0,
+   "harvested": 6,
+   "energyUsed": 6,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 53,
+   "money": 22901,
+   "income": 120,
+   "harvested": 0,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 54,
+   "money": 22901,
+   "income": 0,
+   "harvested": 6,
+   "energyUsed": 6,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 55,
+   "money": 23021,
+   "income": 120,
+   "harvested": 0,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 56,
+   "money": 20821,
+   "income": 0,
+   "harvested": 46,
+   "energyUsed": 86,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 57,
+   "money": 27761,
+   "income": 7640,
+   "harvested": 14,
+   "energyUsed": 88,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 58,
+   "money": 29679,
+   "income": 1918,
+   "harvested": 6,
+   "energyUsed": 6,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 59,
+   "money": 29787,
+   "income": 108,
+   "harvested": 0,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 60,
+   "money": 29787,
+   "income": 0,
+   "harvested": 6,
+   "energyUsed": 6,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 61,
+   "money": 26907,
+   "income": 120,
+   "harvested": 0,
+   "energyUsed": 100,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 62,
+   "money": 21807,
+   "income": 0,
+   "harvested": 6,
+   "energyUsed": 94,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 63,
+   "money": 21927,
+   "income": 120,
+   "harvested": 0,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 64,
+   "money": 21927,
+   "income": 0,
+   "harvested": 0,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 65,
+   "money": 21927,
+   "income": 0,
+   "harvested": 6,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 66,
+   "money": 22071,
+   "income": 144,
+   "harvested": 0,
+   "energyUsed": 0,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 67,
+   "money": 22071,
+   "income": 0,
+   "harvested": 0,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 68,
+   "money": 22071,
+   "income": 0,
+   "harvested": 6,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 69,
+   "money": 22179,
+   "income": 108,
+   "harvested": 0,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 70,
+   "money": 22179,
+   "income": 0,
+   "harvested": 0,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 71,
+   "money": 22179,
+   "income": 0,
+   "harvested": 26,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 72,
+   "money": 25031,
+   "income": 2852,
+   "harvested": 34,
+   "energyUsed": 34,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 73,
+   "money": 28397,
+   "income": 3366,
+   "harvested": 0,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 74,
+   "money": 28397,
+   "income": 0,
+   "harvested": 6,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 75,
+   "money": 28493,
+   "income": 96,
+   "harvested": 54,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 76,
+   "money": 35189,
+   "income": 6696,
+   "harvested": 0,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 77,
+   "money": 35189,
+   "income": 0,
+   "harvested": 6,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 78,
+   "money": 35309,
+   "income": 120,
+   "harvested": 0,
+   "energyUsed": 0,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 79,
+   "money": 35309,
+   "income": 0,
+   "harvested": 54,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 80,
+   "money": 41303,
+   "income": 5994,
+   "harvested": 6,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 81,
+   "money": 41447,
+   "income": 144,
+   "harvested": 0,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 82,
+   "money": 41447,
+   "income": 0,
+   "harvested": 0,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 83,
+   "money": 41447,
+   "income": 0,
+   "harvested": 60,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 84,
+   "money": 47549,
+   "income": 6102,
+   "harvested": 0,
+   "energyUsed": 0,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 85,
+   "money": 47549,
+   "income": 0,
+   "harvested": 0,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 86,
+   "money": 47549,
+   "income": 0,
+   "harvested": 6,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 87,
+   "money": 47681,
+   "income": 132,
+   "harvested": 54,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 88,
+   "money": 53027,
+   "income": 5346,
+   "harvested": 0,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 89,
+   "money": 53027,
+   "income": 0,
+   "harvested": 6,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 90,
+   "money": 53123,
+   "income": 96,
+   "harvested": 0,
+   "energyUsed": 0,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 91,
+   "money": 47603,
+   "income": 0,
+   "harvested": 0,
+   "energyUsed": 100,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 92,
+   "money": 46643,
+   "income": 0,
+   "harvested": 6,
+   "energyUsed": 68,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 93,
+   "money": 46775,
+   "income": 132,
+   "harvested": 0,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 94,
+   "money": 46775,
+   "income": 0,
+   "harvested": 0,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 95,
+   "money": 46775,
+   "income": 0,
+   "harvested": 6,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 96,
+   "money": 46931,
+   "income": 156,
+   "harvested": 0,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 97,
+   "money": 46931,
+   "income": 0,
+   "harvested": 0,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 98,
+   "money": 46931,
+   "income": 0,
+   "harvested": 6,
+   "energyUsed": 6,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 99,
+   "money": 47045,
+   "income": 114,
+   "harvested": 0,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 100,
+   "money": 47045,
+   "income": 0,
+   "harvested": 6,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 101,
+   "money": 47147,
+   "income": 102,
+   "harvested": 0,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 102,
+   "money": 47147,
+   "income": 0,
+   "harvested": 0,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 103,
+   "money": 44147,
+   "income": 0,
+   "harvested": 52,
+   "energyUsed": 100,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 104,
+   "money": 58673,
+   "income": 18486,
+   "harvested": 8,
+   "energyUsed": 100,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 105,
+   "money": 61075,
+   "income": 2552,
+   "harvested": 0,
+   "energyUsed": 1,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 106,
+   "money": 61075,
+   "income": 0,
+   "harvested": 6,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 107,
+   "money": 61231,
+   "income": 156,
+   "harvested": 0,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 108,
+   "money": 61231,
+   "income": 0,
+   "harvested": 0,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 109,
+   "money": 61231,
+   "income": 0,
+   "harvested": 6,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 110,
+   "money": 61345,
+   "income": 114,
+   "harvested": 0,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 111,
+   "money": 61345,
+   "income": 0,
+   "harvested": 0,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 112,
+   "money": 61345,
+   "income": 0,
+   "harvested": 6,
+   "energyUsed": 6,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 113,
+   "money": 61489,
+   "income": 144,
+   "harvested": 0,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 114,
+   "money": 61489,
+   "income": 0,
+   "harvested": 6,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 115,
+   "money": 61633,
+   "income": 144,
+   "harvested": 0,
+   "energyUsed": 60,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 116,
+   "money": 58633,
+   "income": 0,
+   "harvested": 33,
+   "energyUsed": 100,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 117,
+   "money": 71560,
+   "income": 14487,
+   "harvested": 6,
+   "energyUsed": 73,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 118,
+   "money": 68662,
+   "income": 102,
+   "harvested": 20,
+   "energyUsed": 100,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 119,
+   "money": 77022,
+   "income": 8360,
+   "harvested": 0,
+   "energyUsed": 0,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  },
+  {
+   "day": 120,
+   "money": 76872,
+   "income": 0,
+   "harvested": 7,
+   "energyUsed": 62,
+   "plots": 60,
+   "nodes": [
+    8,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "weeds": 33
+  }
+ ]
+}
